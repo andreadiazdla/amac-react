@@ -69,72 +69,94 @@
    ========================================================================== */
 
 .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
+    position: static;
     width: 100%;
+    box-shadow: none;
     background-color: var(--color-blanco);
-    box-shadow: var(--sombra);
 }
 
 .barra {
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
     align-items: center;
-    padding: var(--espacio-s) var(--espacio-m);
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
 }
 
 .logo img {
-    height: 3rem;
+    display: block;
+    height: 2rem;
+    width: auto;
 }
 
-.hamburguesa {
-    min-width: 3rem;
-    min-height: 3rem;
-    background: none;
-    border: none;
-    font-size: 1.75rem;
-    color: var(--color-azul-marino);
-    cursor: pointer;
+.acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
+.header .btn-menu {
+    display: inline-flex;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Oculto hasta que el usuario abra el menú */
 .menu {
     display: none;
-    flex-direction: column;
-    padding: 0 var(--espacio-m) var(--espacio-m);
+    position: static;
+    width: 100%;
+    padding: 0.5rem 1rem 1rem;
+    background-color: var(--color-blanco);
+    box-shadow: none;
 }
 
-.menu.abierto {
+.menu.menu-abierto {
     display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
 .menu a {
     display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
     align-items: center;
-    text-align: center;
+    gap: 0.75rem;
     min-height: 3rem;
-    color: var(--color-azul-marino);
+    padding: 0.75rem;
+    border-radius: 0.75rem;
     text-decoration: none;
-    padding: var(--espacio-s);
+    color: var(--color-azul-marino);
+    font-size: 1rem;
+    text-align: left;
 }
 
-.menu a:hover,
 .menu a[aria-current="page"] {
-    border-radius: var(--radio);
+    background-color: var(--color-gris-claro);
     font-weight: 700;
 }
 
+body {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* IPAD Y LAPTOP */
 @media (min-width: 48rem) {
+
     .header {
         display: flex;
         align-items: center;
-        gap: var(--espacio-m);
-        padding: var(--espacio-s) var(--espacio-m);
-    }
-
-    .barra {
-        display: contents;
+        gap: 2.5rem;
+        padding: var(--espacio-s) var(--espacio-l);
+        box-shadow: var(--sombra);
     }
 
     .logo {
@@ -142,161 +164,141 @@
     }
 
     .menu {
+        position: static;
         order: 2;
+
         display: flex;
+        flex: 0 1 auto;
         flex-direction: row;
-        flex: 1;
-        justify-content: space-evenly;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 1.5rem;
+        margin-left: auto;
+
+        width: auto;
         padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
 
-    .btn-contacto {
-        order: 3;
+    .menu a {
+        flex: 0 1 auto;
+        flex-direction: row;
+        min-height: 3rem;
+        padding: var(--espacio-s);
+        font-size: 1rem;
+        font-weight: 400;
     }
 
-    .hamburguesa {
+    .menu .icono-fondo {
         display: none;
     }
 
-    .texto-contacto {
-        display: inline;
+    .menu a[aria-current="page"] {
+        font-weight: 700;
+        background-color: transparent;
     }
-}
 
+    .header .acciones-header {
+        display: none;
+    }
+
+    .header .boton-menu {
+        display: none;
+    }
+
+    .header .menu a .icono {
+        display: none;
+    }
+
+}
 
 /* ==========================================================================
    4. FOOTER
    ========================================================================== */
-
+   
+   /* ==========================================================================
+      4. FOOTER
+      ========================================================================== */
+   
 .pie {
     background-color: var(--color-azul-marino);
     color: var(--color-blanco);
-    padding: var(--espacio-m);
+    padding: var(--espacio-m) 0;
 }
 
 .pie-contenido {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espacio-m);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.5rem;
+}
+
+/* AMAC ocupa toda la primera fila en celular */
+.pie-identidad {
+    grid-column: 1 / -1;
 }
 
 .pie-titulo {
-    margin-bottom: var(--espacio-s);
+    margin-bottom: 0.75rem;
+    color: var(--color-blanco);
+}
+
+/* Acento coral para los títulos de navegación y ayuda */
+.pie nav .pie-titulo,
+.pie-ayuda .pie-titulo {
+    color: var(--color-coral);
 }
 
 .pie-texto {
-    margin-bottom: var(--espacio-s);
+    margin-bottom: 0.5rem;
+    max-width: 26rem;
 }
 
 .pie-lista {
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .pie-enlace {
     display: flex;
     align-items: center;
-    min-height: 3rem; /* 48px */
+    min-height: 2.75rem;
     color: var(--color-blanco);
     text-decoration: none;
 }
 
+.pie-enlace[aria-current="page"] {
+font-weight: 700;
+color: var(--color-blanco);
+}
+
 .pie-enlace:hover,
-.pie-enlace:focus {
+.pie-enlace:focus-visible {
     font-weight: 700;
     color: var(--color-coral);
 }
 
 .pie-legal {
-    padding-top: var(--espacio-m);
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--color-gris);
 }
 
+/* IPAD Y LAPTOP */
 @media (min-width: 48rem) {
+
     .pie-contenido {
-        display: grid;
         grid-template-columns: 2fr 1fr 1fr;
-        gap: var(--espacio-m);
+    }
+
+    .pie-identidad {
+        grid-column: auto;
     }
 
     .pie-legal {
         grid-column: 1 / -1;
-    }
-}
-
-
-/* ==========================================================================
-   5. GRIDS: HERRAMIENTAS Y LISTADO DE VACANTES
-   ========================================================================== */
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--espacio-s);
-}
-
-.herramientas {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    width: calc(100% - 2rem);
-    max-width: 75rem;
-    margin: var(--espacio-s) auto 0;
-    padding-top: var(--espacio-m);
-    padding-bottom: var(--espacio-s);
-}
-
-.filtros {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--espacio-m);
-    width: 100%;
-}
-
-.vacantes {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: var(--espacio-m);
-    width: calc(100% - 1.5rem);
-    max-width: 70rem;
-    margin: var(--espacio-m) auto var(--espacio-l);
-}
-
-@media (min-width: 48rem) {
-    .herramientas {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-
-    .filtros {
-        flex: 1 1 20rem;
-    }
-
-    .vacantes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-    }
-}
-
-@media (min-width: 64rem) {
-    .herramientas {
-        margin-top: var(--espacio-s);
-        flex-direction: row;
-    }
-
-    .filtros {
-        flex: 0 1 25rem;
-    }
-
-    .vacantes {
-        gap: 1.5rem;
-        margin-top: var(--espacio-m);
     }
 }
 

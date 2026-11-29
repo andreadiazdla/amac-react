@@ -24,10 +24,10 @@
    1. BOTONES
    ========================================================================== */
 
-.btn {
+   .btn {
     display: inline-flex;
-    width: 13.125rem; /* 210px */
-    min-height: 3.5rem; /* 56px */
+    width: fit-content;
+    min-height: 3rem;
     max-width: 100%;
     box-sizing: border-box;
 
@@ -40,6 +40,10 @@
     text-decoration: none;
     border: none;
     border-radius: var(--radio);
+}
+
+.btn-ancho {
+    width: 13.125rem; /* 210px */
 }
 
 .btn-primario {
@@ -58,19 +62,29 @@
 }
 
 .btn-contacto {
-    width: 3.5rem; /* 56px */
-    height: 3.5rem; /* 56px */
-    border-radius: 50%;
-    background-color: var(--color-coral);
-    color: var(--color-azul-marino);
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 200;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
+
+    width: fit-content;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+
+    border-radius: 2rem;
+    background-color: var(--color-coral);
+    color: var(--color-azul-marino);
+    box-shadow: var(--sombra);
 }
 
-/* El texto del botón de contacto solo se ve en desktop */
-.texto-contacto {
-    display: none;
+.btn-contacto .icono {
+    color: var(--color-azul-marino);
+    flex-shrink: 0;
 }
 
 .btn-primario:hover {
@@ -129,17 +143,6 @@
 }
 
 @media (min-width: 48rem) {
-    .btn-contacto {
-        width: 13.125rem; /* 210px */
-        min-height: 3.5rem; /* 56px */
-        border-radius: var(--radio);
-    }
-
-    /* El texto del botón de contacto solo se ve en desktop */
-    .texto-contacto {
-        display: inline;
-    }
-
     .grupo-botones {
         flex-direction: row;
         flex-wrap: wrap;
@@ -160,10 +163,11 @@
    2. ICONOS
    ========================================================================== */
 
-.icono {
-    width: 1.5rem; /* 24px */
-    height: 1.5rem; /* 24px */
-    object-fit: contain;
+.icono, 
+.nav-icono {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke-width: 2;
 }
 
 
