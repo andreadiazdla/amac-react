@@ -230,7 +230,7 @@ body {
 
 .pie-contenido {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.5rem 1.5rem;
 }
 
@@ -290,7 +290,13 @@ color: var(--color-blanco);
 @media (min-width: 48rem) {
 
     .pie-contenido {
-        grid-template-columns: 2fr 1fr 1fr;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 2rem;
+
+        width: 100%;
+        max-width: 75rem;
+        margin-inline: auto;
     }
 
     .pie-identidad {
