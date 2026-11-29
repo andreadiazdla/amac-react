@@ -23,9 +23,9 @@
        3. TIPOGRAFÍA
        ====================================================================== */
     --fuente-base: "Atkinson Hyperlegible", system-ui, sans-serif;
-    --texto-base: 1.25rem;
-    --texto-h2: 1.75rem;
-    --texto-h1: 2.25rem;
+    --texto-base: 1.125rem; /* 18px */
+   --texto-h1: clamp(1.5rem, 2vw, 1.875rem); /* 24–30px */
+   --texto-h2: clamp(1.25rem, 1.6vw, 1.5rem); /* 20–24px */
 
     /* ======================================================================
        4. ESPACIADOS
@@ -47,11 +47,3 @@
 /* ==========================================================================
    6. TIPOGRAFÍA EN PANTALLAS GRANDES
    ========================================================================== */
-
-@media (min-width: 90rem) {
-    :root {
-        --texto-base: 1.5rem;
-        --texto-h2: 2rem;
-        --texto-h1: 2.5rem;
-    }
-}

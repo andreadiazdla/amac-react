@@ -1,57 +1,54 @@
 
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
 function Footer() {
   return (
     <footer className="pie" id="contacto">
       <div className="contenedor pie-contenido">
 
-        <section>
+        <section className="pie-identidad">
           <h2 className="pie-titulo">AMAC</h2>
           <p className="pie-texto">
-            Asociación de Mayores A.C. Bolsa de trabajo
-            para personas mayores: buscando un cambio
-            cultural para el buen envejecimiento.
+            Nuevas oportunidades para seguir creciendo.
           </p>
         </section>
 
         <nav aria-label="Secciones del pie de página">
-          <h2 className="pie-titulo">Secciones</h2>
+          <h2 className="pie-titulo">Explora</h2>
 
           <ul className="pie-lista">
             <li>
-              <Link className="pie-enlace" to="/">
-                Buscar empleos
-              </Link>
+              <NavLink to="/" end className="pie-enlace">
+                Empleos
+              </NavLink>
             </li>
 
             <li>
-              <Link
-                className="pie-enlace"
-                to="/mis-solicitudes"
-              >
-                Mis solicitudes
-              </Link>
+              <NavLink to="/mis-solicitudes" className="pie-enlace">
+                Solicitudes
+              </NavLink>
             </li>
 
             <li>
-              <a className="pie-enlace" href="#">
+              <NavLink to="/mi-perfil" className="pie-enlace">
                 Mi perfil
-              </a>
+              </NavLink>
             </li>
           </ul>
         </nav>
 
-        <section>
-          <h2 className="pie-titulo">¿Necesitas ayuda?</h2>
+        <section className="pie-ayuda">
+          <h2 className="pie-titulo">Ayuda</h2>
           <p className="pie-texto">
-            Llámanos y te ayudamos a usar la plataforma.
+            ¿Necesitas ayuda con la plataforma?
+          </p>
+          <p className="pie-texto">
             Teléfono: 81 0000 0000
           </p>
         </section>
 
         <p className="pie-legal">
-          <small>© 2026 AMAC · Asociación de Mayores A.C.</small>
+          <small>© 2026 AMAC</small>
         </p>
 
       </div>
@@ -60,4 +57,3 @@ function Footer() {
 }
 
 export default Footer
-  

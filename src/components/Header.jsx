@@ -1,9 +1,12 @@
-
+import { Briefcase, ClipboardList, UserRound, Phone, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
+
 function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false)
+
+  const cerrarMenu = () => setMenuAbierto(false)
 
   return (
     <>
@@ -13,23 +16,7 @@ function Header() {
 
       <header className="header">
         <div className="barra">
-
-          <a
-            href="tel:+528100000000"
-            className="btn btn-contacto"
-            aria-label="Contáctanos"
-          >
-            <img
-              className="icono"
-              src="/img/icono-contacto.png"
-              alt=""
-            />
-            <span className="texto-contacto">
-              Contáctanos
-            </span>
-          </a>
-
-          <Link to="/" className="logo">
+          <Link to="/" className="logo" onClick={cerrarMenu}>
             <picture>
               <source
                 media="(min-width: 48rem)"
@@ -39,35 +26,52 @@ function Header() {
             </picture>
           </Link>
 
-          <button
-            className="hamburguesa"
-            type="button"
-            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuAbierto}
-            aria-controls="menu"
-            onClick={() => setMenuAbierto(!menuAbierto)}
-          >
-            ☰
-          </button>
+          <div className="acciones-header">
+            <a
+              href="#contacto"
+              className="btn btn-contacto"
+              onClick={cerrarMenu}
+            >
+              <Phone className="icono" aria-hidden="true" />
+              <span>Contáctanos</span>
+            </a>
+
+            <div
+              type="button"
+              className="btn btn-menu"
+              aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuAbierto}
+              aria-controls="navegacion-principal"
+              onClick={() => setMenuAbierto(!menuAbierto)}
+            >
+              {menuAbierto ? (
+                <X className="icono" aria-hidden="true" />
+              ) : (
+                <Menu className="icono" aria-hidden="true" />
+              )}
+            </div>
+          </div>
         </div>
 
         <nav
-          className={`menu ${menuAbierto ? 'abierto' : ''}`}
-          id="menu"
+          id="navegacion-principal"
+          className={`menu ${menuAbierto ? 'menu-abierto' : ''}`}
           aria-label="Navegación principal"
         >
-          <NavLink to="/" onClick={() => setMenuAbierto(false)}>
-            Buscar empleos
+          <NavLink to="/" end onClick={cerrarMenu}>
+            <Briefcase className="icono" aria-hidden="true" />
+            <span>Empleos</span>
           </NavLink>
 
-          <NavLink
-            to="/mis-solicitudes"
-            onClick={() => setMenuAbierto(false)}
-          >
-            Mis solicitudes
+          <NavLink to="/mis-solicitudes" onClick={cerrarMenu}>
+            <ClipboardList className="icono" aria-hidden="true" />
+            <span>Solicitudes</span>
           </NavLink>
 
-          <a href="#">Mi perfil</a>
+          <NavLink to="/mi-perfil" onClick={cerrarMenu}>
+            <UserRound className="icono" aria-hidden="true" />
+            <span>Mi perfil</span>
+          </NavLink>
         </nav>
       </header>
     </>
@@ -75,4 +79,3 @@ function Header() {
 }
 
 export default Header
-  
