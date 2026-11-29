@@ -37,6 +37,32 @@ function Footer() {
           </ul>
         </nav>
 
+        <nav aria-label="Información de AMAC">
+          <h2 className="pie-titulo">Información</h2>
+
+          <ul className="pie-lista">
+            <li>
+              <a
+                className="pie-enlace"
+                href="https://www.somosamac.org/"
+              >
+                Sobre AMAC
+              </a>
+            </li>
+
+            <li>
+              <NavLink
+                className="pie-enlace"
+                to="/empresas/iniciar-sesion"
+              >
+                Para empresas
+              </NavLink>
+            </li>
+          </ul>
+
+        </nav>
+
+
         <section className="pie-ayuda">
           <h2 className="pie-titulo">Ayuda</h2>
           <p className="pie-texto">
