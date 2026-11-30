@@ -10,12 +10,14 @@ import RegistroPendiente from './pages/RegistroPendiente'
 function App() {
   return (
     <Routes>
+      {/* Pantallas con panel azul, sin Footer */}
       <Route element={<LayoutAuth />}>
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<RegistroCandidato />} />
         <Route path="/registro-pendiente" element={<RegistroPendiente />} />
       </Route>
 
+      {/* Pantallas normales, con Header y Footer */}
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<ListadoVacantes />} />
       </Route>
