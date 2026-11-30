@@ -1,20 +1,25 @@
-import Header from './components/Header'
-import Footer from './components/Footer'
+import { Routes, Route } from 'react-router-dom'
+
+import LayoutAuth from './components/LayoutAuth'
+import LayoutPrincipal from './components/LayoutPrincipal'
+import ListadoVacantes from './pages/ListadoVacantes'
+import Login from './pages/Login'
+import RegistroCandidato from './pages/RegistroCandidato'
+import RegistroPendiente from './pages/RegistroPendiente'
 
 function App() {
   return (
-    <>
-      <Header />
+    <Routes>
+      <Route element={<LayoutAuth />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/registro" element={<RegistroCandidato />} />
+        <Route path="/registro-pendiente" element={<RegistroPendiente />} />
+      </Route>
 
-      <main id="principal" className="principal">
-        <div className="contenedor">
-          <h1>Bienvenido a AMAC</h1>
-          <p>Estamos construyendo nuestra plataforma.</p>
-        </div>
-      </main>
-
-      <Footer />
-    </>
+      <Route element={<LayoutPrincipal />}>
+        <Route path="/" element={<ListadoVacantes />} />
+      </Route>
+    </Routes>
   )
 }
 
