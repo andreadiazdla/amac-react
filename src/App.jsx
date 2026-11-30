@@ -1,5 +1,7 @@
+import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import ListadoVacantes from './pages/ListadoVacantes'
 
 function App() {
   return (
@@ -7,10 +9,9 @@ function App() {
       <Header />
 
       <main id="principal" className="principal">
-        <div className="contenedor">
-          <h1>Bienvenido a AMAC</h1>
-          <p>Estamos construyendo nuestra plataforma.</p>
-        </div>
+        <Routes>
+          <Route path="/" element={<ListadoVacantes />} />
+        </Routes>
       </main>
 
       <Footer />
