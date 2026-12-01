@@ -60,6 +60,10 @@ function ListadoVacantes() {
         }
     }, [busqueda, horarios, categorias])
 
+    useEffect(() => {
+        document.title = 'Buscar Empleos | AMAC'
+    }, [])
+
     const hayFiltros = busqueda !== '' || horarios.length > 0 || categorias.length > 0
 
     function limpiarFiltros() {
