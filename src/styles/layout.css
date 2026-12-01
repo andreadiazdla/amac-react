@@ -18,19 +18,33 @@
    1. CONTENEDORES
    ========================================================================== */
 
+.layout-principal {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
 .principal {
-    max-width: 75rem;
-    margin: var(--espacio-m) auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
 }
 
 .contenedor {
+    width: 100%;
+    max-width: none;
     margin: 0 auto;
     padding: 0 var(--espacio-m);
 }
 
 @media (min-width: 48rem) {
     .contenedor {
-        padding: 0 3rem;
+        padding: 0 var(--espacio-l);
     }
 }
 
@@ -38,10 +52,6 @@
 /* ==========================================================================
    2. ENCABEZADO DE PÁGINA
    ========================================================================== */
-
-.titulo-pagina {
-    padding-bottom: var(--espacio-m);
-}
 
 .encabezado-pagina {
     padding: var(--espacio-m) 0;
@@ -70,10 +80,12 @@
    ========================================================================== */
 
 .header {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    background-color: var(--color-blanco);
+position: sticky;
+top: 0;
+z-index: 100;
+width: 100%;
+background-color: var(--color-blanco);
+box-shadow: var(--sombra);
 }
 
 .barra {
@@ -81,7 +93,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 1rem;
 }
 
 .logo img {
@@ -125,6 +136,7 @@
 }
 
 .menu a,
+.menu .menu-usuario,
 .menu .menu-cerrar-sesion {
     display: flex;
     flex-direction: row;
@@ -141,6 +153,10 @@
     background: none;
     border: none;
     cursor: pointer;
+}
+
+.menu .menu-usuario {
+    cursor: default;
 }
 
 .menu a[aria-current="page"] {
@@ -188,6 +204,7 @@ body {
     }
 
     .menu a, 
+    .menu-usuario,
     .menu-cerrar-sesion {
         flex: 0 1 auto;
         flex-direction: row;
@@ -215,6 +232,7 @@ body {
     }
 
     .header .menu a .icono,
+    .header .menu .menu-usuario .icono,
     .header .menu .menu-cerrar-sesion .icono  {
         display: none;
     }
@@ -235,7 +253,7 @@ body {
 .pie-contenido {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.5rem 1.5rem;
+    gap: 0.1rem 1.5rem;
 }
 
 /* AMAC ocupa toda la primera fila en celular */
@@ -252,6 +270,7 @@ body {
 .pie nav .pie-titulo,
 .pie-ayuda .pie-titulo {
     color: var(--color-coral);
+    margin-top: var(--espacio-m)
 }
 
 .pie-texto {
@@ -261,7 +280,7 @@ body {
 
 .pie-lista {
     list-style: none;
-    margin: 0;
+    margin: 0.5;
     padding: 0;
 }
 
@@ -295,11 +314,9 @@ color: var(--color-blanco);
 
     .pie-contenido {
         display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        grid-template-columns: 3fr 1fr 1fr 1fr;
         gap: 2rem;
-
         width: 100%;
-        max-width: 75rem;
         margin-inline: auto;
     }
 
@@ -314,8 +331,20 @@ color: var(--color-blanco);
 
 
 /* ==========================================================================
-   5. BUSCADOR, FILTROS Y LISTADO DE VACANTES
+   5. GRIDS
    ========================================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+}
+
+.solicitudes {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+    padding-bottom: var(--espacio-m);
+}
 
 .titulo-vacantes {
     width: calc(100% - 1.5rem);
@@ -370,6 +399,7 @@ color: var(--color-blanco);
     margin-top: var(--espacio-m);
 }
 
+/* Tablets y pantallas medianas */
 @media (min-width: 48rem) {
     .herramientas {
         flex-direction: row;
@@ -387,6 +417,7 @@ color: var(--color-blanco);
     }
 }
 
+/* Pantallas grandes */
 @media (min-width: 64rem) {
     .herramientas {
         margin-top: var(--espacio-s);
