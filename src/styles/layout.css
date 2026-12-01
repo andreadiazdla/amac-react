@@ -5,12 +5,13 @@
     2. ENCABEZADO DE PÁGINA
     3. HEADER Y NAVEGACIÓN
     4. FOOTER
-    5. GRIDS: HERRAMIENTAS Y LISTADO DE VACANTES
+    5. BUSCADOR, FILTROS Y LISTADO DE VACANTES
     6. PÁGINA DE ERROR (404)
     7. INICIO DE SESIÓN Y REGISTRO
     8. FONDOS DECORATIVOS
     9. FONDOS DECORATIVOS: INICIO
    10. FONDOS DECORATIVOS: DETALLE DE VACANTE
+
 */
 
 /* ==========================================================================
@@ -130,7 +131,8 @@ box-shadow: var(--sombra);
     gap: 0.25rem;
 }
 
-.menu a {
+.menu a,
+.menu .menu-cerrar-sesion {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
@@ -143,6 +145,9 @@ box-shadow: var(--sombra);
     color: var(--color-azul-marino);
     font-size: 1rem;
     text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .menu a[aria-current="page"] {
@@ -189,7 +194,8 @@ body {
         box-shadow: none;
     }
 
-    .menu a {
+    .menu a, 
+    .menu-cerrar-sesion {
         flex: 0 1 auto;
         flex-direction: row;
         min-height: 3rem;
@@ -215,16 +221,18 @@ body {
         display: none;
     }
 
-    .header .menu a .icono {
+    .header .menu a .icono,
+    .header .menu .menu-cerrar-sesion .icono  {
         display: none;
     }
 
 }
 
+
 /* ==========================================================================
    4. FOOTER
    ========================================================================== */
-   
+
 .pie {
     background-color: var(--color-azul-marino);
     color: var(--color-blanco);
@@ -401,7 +409,6 @@ color: var(--color-blanco);
         margin-top: var(--espacio-m);
     }
 }
-
 
 /* ==========================================================================
    6. PÁGINA DE ERROR (404)

@@ -1,12 +1,22 @@
-import { Briefcase, ClipboardList, UserRound, Phone, Menu, X } from 'lucide-react'
+import { Briefcase, ClipboardList, UserRound, Phone, Menu, X, LogOut } from 'lucide-react'
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { supabase } from '../lib/supabase'
+import { useAuth } from '../context/AuthContext'
 
 
 function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false)
 
   const cerrarMenu = () => setMenuAbierto(false)
+  const navigate = useNavigate()
+  const { sesion } = useAuth()
+
+  async function cerrarSesion() {
+  cerrarMenu()
+  await supabase.auth.signOut()
+  navigate('/')
+}
 
   return (
     <>
@@ -68,10 +78,17 @@ function Header() {
             <span>Solicitudes</span>
           </NavLink>
 
-          <NavLink to="/mi-perfil" onClick={cerrarMenu}>
+          <NavLink to="/login" onClick={cerrarMenu}>
             <UserRound className="icono" aria-hidden="true" />
             <span>Mi perfil</span>
           </NavLink>
+
+          {sesion && (
+            <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
+              <LogOut className="icono" aria-hidden="true" />
+              <span>Cerrar sesión</span>
+               </button>
+              )}
         </nav>
       </header>
     </>
