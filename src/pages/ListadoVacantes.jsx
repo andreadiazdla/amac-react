@@ -63,13 +63,13 @@ function ListadoVacantes() {
 
         cargarVacantes()
 
-        return ()=> {
+        return () => {
             ignorar = true
         }
     }, [busqueda, horarios, categorias])
 
     useEffect(() => {
-        if(!candidatoId) return
+        if (!candidatoId) return
         let ignorar = false
         obtenerVacantesAplicadas(candidatoId).then((ids) => {
             if (!ignorar) setAplicadas(ids)
@@ -81,7 +81,7 @@ function ListadoVacantes() {
     }, [candidatoId])
 
     useEffect(() => {
-        document.title = 'Buscar Empleos | AMAC'
+        document.title = 'Buscar empleos | AMAC'
     }, [])
 
     const hayFiltros = busqueda !== '' || horarios.length > 0 || categorias.length > 0
@@ -118,12 +118,12 @@ function ListadoVacantes() {
         contenido = (
         <section className="vacantes" aria-label="Listado de vacantes">
             {vacantes.map((vacante) => (
-                <TarjetaVacante 
-                    key={vacante.id} 
+                <TarjetaVacante
+                    key={vacante.id}
                     vacante={vacante} 
                     estado={estado}
                     yaAplico={candidatoId !== null && aplicadas.includes(vacante.id)}
-                    onPostular={ () => manejarPostular(vacante.id)}
+                    onPostular={() => manejarPostular(vacante.id)}
                 />
             ))}
         </section>
@@ -132,18 +132,18 @@ function ListadoVacantes() {
 
     return (
         <div>
-        <h1 className="titulo-pagina titulo-vacantes">Vacantes disponibles</h1>
-        <BarraBusqueda 
-            horarios={horarios}
-            categorias={categorias}
-            hayFiltros={hayFiltros}
-            onBuscar={setBusqueda}
-            onCambiarHorarios={setHorarios}
-            onCambiarCategorias={setCategorias}
-            onLimpiar={limpiarFiltros}
+            <h1 className="titulo-pagina titulo-vacantes">Vacantes disponibles</h1>
+            <BarraBusqueda
+                horarios={horarios}
+                categorias={categorias}
+                hayFiltros={hayFiltros}
+                onBuscar={setBusqueda}
+                onCambiarHorarios={setHorarios}
+                onCambiarCategorias={setCategorias}
+                onLimpiar={limpiarFiltros}
             />
-        <AvisoCuenta estado={estado} />
-        {contenido}
+            <AvisoCuenta estado={estado} />
+            {contenido}
         </div>
     )
 }

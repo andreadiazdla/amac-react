@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link }  from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 function BotonPostular({ estado, yaAplico, titulo, onPostular, confirmacion = true }) {
     const [enviando, setEnviando] = useState(false)
@@ -11,7 +11,15 @@ function BotonPostular({ estado, yaAplico, titulo, onPostular, confirmacion = tr
     const explicadoPorAviso = estado === 'sin-sesion' || estado === 'no-aprobado'
 
     async function manejarClick() {
-        if (bloqueado) return
+        if (bloqueado) {
+            if (estado === 'no-aprobado') {
+                setMensaje('Tu registro aún no fue aprobado por AMAC. Debes esperar la aprobación para postularte.')
+            } else if (estado === 'sin-sesion') {
+                setMensaje('Inicia sesión para postularte.')
+            }
+            return
+        }
+        
         setEnviando(true)
         setMensaje('')
 

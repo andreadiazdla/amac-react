@@ -13,7 +13,7 @@ function DetalleVacante() {
     const [cargando, setCargando] = useState(true)
     const [hayError, setHayError] = useState(false)
 
-    const { perfil, cargando : cargandoSesion } = useAuth()
+    const { perfil, cargando: cargandoSesion } = useAuth()
     const estado = estadoUsuario(perfil, cargandoSesion)
     const candidatoId = perfil?.rol === 'candidato' ? perfil.id : null
     const [aplicadas, setAplicadas] = useState([])
@@ -83,7 +83,7 @@ function DetalleVacante() {
     const noDisponible = (
         <div role="status">
             <h1 className="titulo-pagina">Vacante no disponible</h1>
-            <p>Esta vacante no existe o ya no está disponible</p>
+            <p>Esta vacante no existe o ya no está disponible.</p>
         </div>
     )
 
@@ -92,7 +92,7 @@ function DetalleVacante() {
     if (!idValido) {
         contenido = noDisponible
     } else if (cargando) {
-        contenido = <p role="status">Cargando vacante...</p>
+        contenido = <p role="status">Cargando vacante…</p>
     } else if (hayError) {
         contenido = (
             <p role="status">
