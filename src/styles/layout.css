@@ -136,6 +136,7 @@ box-shadow: var(--sombra);
 }
 
 .menu a,
+.menu .menu-usuario,
 .menu .menu-cerrar-sesion {
     display: flex;
     flex-direction: row;
@@ -152,6 +153,10 @@ box-shadow: var(--sombra);
     background: none;
     border: none;
     cursor: pointer;
+}
+
+.menu .menu-usuario {
+    cursor: default;
 }
 
 .menu a[aria-current="page"] {
@@ -199,6 +204,7 @@ body {
     }
 
     .menu a, 
+    .menu-usuario,
     .menu-cerrar-sesion {
         flex: 0 1 auto;
         flex-direction: row;
@@ -226,6 +232,7 @@ body {
     }
 
     .header .menu a .icono,
+    .header .menu .menu-usuario .icono,
     .header .menu .menu-cerrar-sesion .icono  {
         display: none;
     }
