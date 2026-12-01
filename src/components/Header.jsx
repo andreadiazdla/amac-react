@@ -68,7 +68,7 @@ function Header() {
             <span>Solicitudes</span>
           </NavLink>
 
-          <NavLink to="/mi-perfil" onClick={cerrarMenu}>
+          <NavLink to="/login" onClick={cerrarMenu}>
             <UserRound className="icono" aria-hidden="true" />
             <span>Mi perfil</span>
           </NavLink>
