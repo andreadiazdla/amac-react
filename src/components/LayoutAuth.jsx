@@ -28,10 +28,6 @@ export default function LayoutAuth() {
           </p>
         </div>
 
-        <a className="btn btn-secundario panel-marca-boton" href="tel:+528100000000">
-           <Phone className="icono" size={19} aria-hidden="true" />
-          Contáctanos
-          </a>
       </aside>
 
       <Outlet />
