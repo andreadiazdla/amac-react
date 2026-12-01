@@ -8,9 +8,11 @@ function ListadoVacantes() {
     const [cargando, setCargando] = useState(true)
     const [hayError, setHayError] = useState(false)
     const [busqueda, setBusqueda] = useState('')
+    const [horarios, setHorarios] = useState([])
+    const [categorias, setCategorias] = useState([])
 
     useEffect(() => {
-        let ignorar = false;
+        let ignorar = false
 
         async function cargarVacantes() {
             setCargando(true)
@@ -24,15 +26,23 @@ function ListadoVacantes() {
 
             const termino = busqueda.replace(/[,()]/g, ' ').replace(/\s+/g, ' ').trim()
 
-            if(termino) {
+            if (termino) {
                 consulta = consulta.or(
                     `titulo.ilike.%${termino}%,ubicacion.ilike.%${termino}%`
                 )
             }
 
+            if (horarios.length > 0) {
+                consulta = consulta.in('horario', horarios)
+            }
+
+            if (categorias.length > 0) {
+                consulta = consulta.in('categoria', categorias)
+            }
+
             const { data, error } = await consulta
 
-            if(ignorar) return
+            if (ignorar) return
 
             if (error) {
                 setHayError(true)
@@ -48,7 +58,15 @@ function ListadoVacantes() {
         return ()=> {
             ignorar = true
         }
-    }, [busqueda])
+    }, [busqueda, horarios, categorias])
+
+    const hayFiltros = busqueda !== '' || horarios.length > 0 || categorias.length > 0
+
+    function limpiarFiltros() {
+        setBusqueda('')
+        setHorarios([])
+        setCategorias([])
+    }
 
     let contenido
 
@@ -75,7 +93,15 @@ function ListadoVacantes() {
     return (
         <div className="contenedor">
         <h1 className="titulo-pagina">Vacantes disponibles</h1>
-        <BarraBusqueda onBuscar={setBusqueda} />
+        <BarraBusqueda 
+            horarios={horarios}
+            categorias={categorias}
+            hayFiltros={hayFiltros}
+            onBuscar={setBusqueda}
+            onCambiarHorarios={setHorarios}
+            onCambiarCategorias={setCategorias}
+            onLimpiar={limpiarFiltros}
+            />
         {contenido}
         </div>
     )

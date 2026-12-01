@@ -1,12 +1,27 @@
-import { Search } from 'lucide-react'
+import { Clock, LayoutGrid, Search } from 'lucide-react'
 import { useState } from 'react'
+import FiltroOpciones from './FiltroOpciones'
+import { opcionesCategoria, opcionesHorario } from '../lib/opciones'
 
-function BarraBusqueda({ onBuscar }) {
+function BarraBusqueda({
+    horarios,
+    categorias,
+    hayFiltros,
+    onBuscar,
+    onCambiarHorarios,
+    onCambiarCategorias,
+    onLimpiar,
+}) {
     const [texto, setTexto] = useState('')
 
     function enviar(evento) {
         evento.preventDefault()
         onBuscar(texto.trim())
+    }
+
+    function limpiar() {
+        setTexto('')
+        onLimpiar()
     }
 
     return (
@@ -28,6 +43,30 @@ function BarraBusqueda({ onBuscar }) {
                     <Search className="icono" aria-hidden="true" />
                 </button>
             </form>
+
+            <div className="filtros" role="group" aria-label="Filtros de vacantes">
+                <FiltroOpciones
+                    titulo="Horarios"
+                    icono={Clock}
+                    opciones={opcionesHorario}
+                    seleccionadas={horarios}
+                    onAplicar={onCambiarHorarios}
+                />
+
+                <FiltroOpciones
+                    titulo="Categorías"
+                    icono={LayoutGrid}
+                    opciones={opcionesCategoria}
+                    seleccionadas={categorias}
+                    onAplicar={onCambiarCategorias}
+                />
+
+                {hayFiltros && (
+                    <button type="button" className="btn btn-terciario" onClick={limpiar}>
+                        Limpiar filtros
+                    </button>
+                )}
+            </div>
         </div>
     )
 }
