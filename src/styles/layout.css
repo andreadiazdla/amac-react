@@ -20,7 +20,7 @@
 
 .principal {
     max-width: 75rem;
-    margin: var(--espacio-m) auto;
+    margin: 0 auto;
 }
 
 .contenedor {
@@ -38,10 +38,6 @@
 /* ==========================================================================
    2. ENCABEZADO DE PÁGINA
    ========================================================================== */
-
-.titulo-pagina {
-    padding-bottom: var(--espacio-m);
-}
 
 .encabezado-pagina {
     padding: var(--espacio-m) 0;
@@ -70,10 +66,12 @@
    ========================================================================== */
 
 .header {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    background-color: var(--color-blanco);
+position: sticky;
+top: 0;
+z-index: 100;
+width: 100%;
+background-color: var(--color-blanco);
+box-shadow: var(--sombra);
 }
 
 .barra {
@@ -235,7 +233,7 @@ body {
 .pie-contenido {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.5rem 1.5rem;
+    gap: 0.1rem 1.5rem;
 }
 
 /* AMAC ocupa toda la primera fila en celular */
@@ -251,7 +249,8 @@ body {
 /* Acento coral para los títulos de navegación y ayuda */
 .pie nav .pie-titulo,
 .pie-ayuda .pie-titulo {
-    color: var(--color-coral);
+    color: var(--color-amarillo-claro);
+    margin-top: var(--espacio-m)
 }
 
 .pie-texto {
@@ -261,7 +260,7 @@ body {
 
 .pie-lista {
     list-style: none;
-    margin: 0;
+    margin: 0.5;
     padding: 0;
 }
 
@@ -314,8 +313,20 @@ color: var(--color-blanco);
 
 
 /* ==========================================================================
-   5. BUSCADOR, FILTROS Y LISTADO DE VACANTES
+   5. GRIDS
    ========================================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+}
+
+.solicitudes {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+    padding-bottom: var(--espacio-m);
+}
 
 .titulo-vacantes {
     width: calc(100% - 1.5rem);
@@ -357,6 +368,7 @@ color: var(--color-blanco);
     margin: var(--espacio-m) auto var(--espacio-l);
 }
 
+/* Tablets y pantallas medianas */
 @media (min-width: 48rem) {
     .herramientas {
         flex-direction: row;
@@ -374,6 +386,7 @@ color: var(--color-blanco);
     }
 }
 
+/* Pantallas grandes */
 @media (min-width: 64rem) {
     .herramientas {
         margin-top: var(--espacio-s);
