@@ -18,6 +18,7 @@
    15. MENÚ DESPLEGABLE
    16. PASOS
    17. ELEMENTOS DE APOYO
+   18. FILTROS (POPUP)
 */
 
 /* ==========================================================================
@@ -434,14 +435,14 @@
     margin-top: 0.4rem;
 }
 
-.inicio .ubicacion,
-.inicio .jornada {
+.ubicacion,
+.jornada {
     display: flex;
     align-items: center;
     gap: var(--espacio-s);
 }
 
-.inicio .jornada {
+.jornada {
     flex-wrap: wrap;
     gap: 0.75rem;
 }
@@ -459,7 +460,6 @@
 
 @media (min-width: 64rem) {
     .vacante {
-        min-height: 25.75rem;
         font-size: 1.5rem;
         line-height: 1.25;
     }
@@ -501,7 +501,7 @@
 }
 
 .encabezado-detalle {
-    padding-bottom: var(--espacio-m);
+    padding-bottom: 0.75rem;
     width: fit-content;
 }
 
@@ -545,7 +545,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--espacio-s);
-    padding-top: var(--espacio-s);
+    padding-top: 0;
 }
 
 .cuerpo-detalle {
@@ -619,7 +619,7 @@
     width: 100%;
     max-width: 50rem;
     min-width: 0;
-    padding: var(--espacio-m);
+    padding: var(--espacio-s) var(--espacio-m);
     border: 1px solid var(--color-gris);
     border-radius: 5rem;
     background-color: var(--color-blanco);
@@ -660,7 +660,7 @@
     display: none;
 }
 
-.buscar-boton img {
+.buscar-boton .icono {
     display: block;
 }
 
@@ -695,7 +695,7 @@
         display: inline;
     }
 
-    .buscar-boton img {
+    .buscar-boton .icono {
         display: none;
     }
 }
@@ -1123,4 +1123,66 @@
 .texto-coral {
     display: block;
     color: var(--color-coral);
+}
+
+
+/* ==========================================================================
+   18. FILTROS (POPUP)
+   ========================================================================== */
+
+.filtro-dialogo {
+    width: min(100% - 2rem, 32rem);
+    margin: auto;
+    padding: var(--espacio-l);
+    border: none;
+    border-radius: var(--espacio-m);
+    color: var(--color-azul-marino);
+    box-shadow: var(--sombra);
+}
+
+.filtro-dialogo::backdrop {
+    background-color: rgba(32, 41, 69, 0.5);
+}
+
+.filtro-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-m);
+    margin-bottom: var(--espacio-m);
+}
+
+.filtro-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--espacio-s);
+}
+
+.filtro-opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-s);
+    min-height: 3rem;
+    padding: var(--espacio-s) var(--espacio-m);
+    border: 1px solid var(--color-gris);
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+.filtro-opcion input {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--color-azul-marino);
+}
+
+.filtro-opcion:has(input:checked) {
+    background-color: var(--color-azul-claro);
+}
+
+.filtro-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--espacio-s);
+    margin-top: var(--espacio-l);
 }
