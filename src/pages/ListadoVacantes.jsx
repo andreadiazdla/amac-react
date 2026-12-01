@@ -1,31 +1,54 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import TarjetaVacante from '../components/TarjetaVacante'
+import BarraBusqueda from '../components/BarraBusqueda'
 
 function ListadoVacantes() {
     const [vacantes, setVacantes] = useState([])
     const [cargando, setCargando] = useState(true)
     const [hayError, setHayError] = useState(false)
+    const [busqueda, setBusqueda] = useState('')
 
     useEffect(() => {
+        let ignorar = false;
+
         async function cargarVacantes() {
-        const { data, error } = await supabase
-            .from('vacantes')
-            .select('*, empresa:perfiles(nombre)')
-            .eq('estado', 'activa')
-            .order('creada_en', { ascending: false })
+            setCargando(true)
+            setHayError(false)
 
-        if (error) {
-            setHayError(true)
-        } else {
-            setVacantes(data)
-        }
+            let consulta = supabase
+                .from('vacantes')
+                .select('*, empresa:perfiles(nombre)')
+                .eq('estado', 'activa')
+                .order('creada_en', { ascending: false })
 
-        setCargando(false)
+            const termino = busqueda.replace(/[,()]/g, ' ').replace(/\s+/g, ' ').trim()
+
+            if(termino) {
+                consulta = consulta.or(
+                    `titulo.ilike.%${termino}%,ubicacion.ilike.%${termino}%`
+                )
+            }
+
+            const { data, error } = await consulta
+
+            if(ignorar) return
+
+            if (error) {
+                setHayError(true)
+            } else {
+                setVacantes(data)
+            }
+
+            setCargando(false)
         }
 
         cargarVacantes()
-    }, [])
+
+        return ()=> {
+            ignorar = true
+        }
+    }, [busqueda])
 
     let contenido
 
@@ -43,7 +66,7 @@ function ListadoVacantes() {
         contenido = (
         <section className="vacantes" aria-label="Listado de vacantes">
             {vacantes.map((vacante) => (
-            <TarjetaVacante key={vacante.id} vacante={vacante} />
+                <TarjetaVacante key={vacante.id} vacante={vacante} />
             ))}
         </section>
         )
@@ -52,6 +75,7 @@ function ListadoVacantes() {
     return (
         <div className="contenedor">
         <h1 className="titulo-pagina">Vacantes disponibles</h1>
+        <BarraBusqueda onBuscar={setBusqueda} />
         {contenido}
         </div>
     )
