@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router-dom'
+import { Phone } from 'lucide-react'
 import Header from './Header'
 
 export default function LayoutAuth() {
@@ -27,9 +28,10 @@ export default function LayoutAuth() {
           </p>
         </div>
 
-        <a className="btn btn-secundario panel-marca-boton" href="tel:+81 0000 0000">
+        <a className="btn btn-secundario panel-marca-boton" href="tel:+528100000000">
+           <Phone className="icono" size={19} aria-hidden="true" />
           Contáctanos
-        </a>
+          </a>
       </aside>
 
       <Outlet />
