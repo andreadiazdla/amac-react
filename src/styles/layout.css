@@ -124,7 +124,8 @@
     gap: 0.25rem;
 }
 
-.menu a {
+.menu a,
+.menu .menu-cerrar-sesion {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
@@ -137,6 +138,9 @@
     color: var(--color-azul-marino);
     font-size: 1rem;
     text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .menu a[aria-current="page"] {
@@ -183,7 +187,8 @@ body {
         box-shadow: none;
     }
 
-    .menu a {
+    .menu a, 
+    .menu-cerrar-sesion {
         flex: 0 1 auto;
         flex-direction: row;
         min-height: 3rem;
@@ -209,7 +214,8 @@ body {
         display: none;
     }
 
-    .header .menu a .icono {
+    .header .menu a .icono,
+    .header .menu .menu-cerrar-sesion .icono  {
         display: none;
     }
 
