@@ -91,8 +91,8 @@ function ListadoVacantes() {
     }
 
     return (
-        <div className="contenedor">
-        <h1 className="titulo-pagina">Vacantes disponibles</h1>
+        <div>
+        <h1 className="titulo-pagina titulo-vacantes">Vacantes disponibles</h1>
         <BarraBusqueda 
             horarios={horarios}
             categorias={categorias}

@@ -1,4 +1,4 @@
-import { Clock, LayoutGrid, Search } from 'lucide-react'
+import { CalendarDays, LayoutGrid, Search } from 'lucide-react'
 import { useState } from 'react'
 import FiltroOpciones from './FiltroOpciones'
 import { opcionesCategoria, opcionesHorario } from '../lib/opciones'
@@ -47,7 +47,7 @@ function BarraBusqueda({
             <div className="filtros" role="group" aria-label="Filtros de vacantes">
                 <FiltroOpciones
                     titulo="Horarios"
-                    icono={Clock}
+                    icono={CalendarDays}
                     opciones={opcionesHorario}
                     seleccionadas={horarios}
                     onAplicar={onCambiarHorarios}
