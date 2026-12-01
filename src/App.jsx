@@ -12,6 +12,8 @@ import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroPendiente from './pages/RegistroPendiente'
 import RegistroEmpresa from './pages/RegistroEmpresa'
 import RegistroConfirmado from './pages/RegistroConfirmado'
+import RutaProtegida from './components/RutaProtegida'
+
 
 function App() {
   return (
@@ -27,7 +29,7 @@ function App() {
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<ListadoVacantes />} />
         <Route path="/vacantes/:id" element={<DetalleVacante />} />
-        <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
+        <Route path="/mis-solicitudes" element={<RutaProtegida rol="candidato"> <MisSolicitudes /> </RutaProtegida>}/>
       </Route>
     </Routes>
   )
