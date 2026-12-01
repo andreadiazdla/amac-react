@@ -19,6 +19,7 @@
    16. PASOS
    17. ELEMENTOS DE APOYO
    18. FILTROS (POPUP)
+   19. POSTULACIÓN
 */
 
 /* ==========================================================================
@@ -1198,4 +1199,36 @@
     justify-content: flex-end;
     gap: var(--espacio-s);
     margin-top: var(--espacio-l);
+}
+
+
+/* ==========================================================================
+   19. POSTULACIÓN
+   ========================================================================== */
+
+.btn-deshabilitado {
+    background-color: var(--color-gris);
+    color: var(--color-blanco);
+    cursor: not-allowed;
+}
+
+.mensaje-postulacion {
+    font-weight: 700;
+    text-align: center;
+}
+
+.acciones-detalle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-m);
+    margin-top: var(--espacio-m);
+}
+
+.acciones-detalle .btn {
+    width: 100%;
+}
+
+.acciones-detalle .aviso-cuenta {
+    width: 100%;
+    margin: 0;
 }

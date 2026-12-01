@@ -1,7 +1,8 @@
 import { MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import BotonPostular from './BotonPostular'
 
-function TarjetaVacante({ vacante }) {
+function TarjetaVacante({ vacante, estado, yaAplico, onPostular }) {
     const sueldo = Number(vacante.sueldo).toLocaleString('es-MX')
 
     return (
@@ -29,13 +30,6 @@ function TarjetaVacante({ vacante }) {
                 </div>
             </div>
 
-            {vacante.telefono_contacto && (
-                <aside className="aviso-telefono" aria-label="Medios de postulación">
-                    <p>La empresa acepta postulaciones por la plataforma o por teléfono.</p>
-                    <b>{vacante.telefono_contacto}</b>
-                </aside>
-            )}
-
             <div className="acciones-vacante">
                 <Link
                     to={`/vacantes/${vacante.id}`}
@@ -45,13 +39,12 @@ function TarjetaVacante({ vacante }) {
                     Ver más
                 </Link>
 
-                <button
-                type="button"
-                className="btn btn-primario"
-                aria-label={`Postularme a ${vacante.titulo}`}
-                >
-                    Postularme
-                </button>
+                <BotonPostular
+                    estado={estado}
+                    yaAplico={yaAplico}
+                    titulo={vacante.titulo}
+                    onPostular={onPostular}
+                />
             </div>
         </article>
     )

@@ -379,11 +379,24 @@ color: var(--color-blanco);
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: stretch;
     gap: var(--espacio-m);
     width: calc(100% - 1.5rem);
     max-width: 70rem;
     margin: var(--espacio-m) auto var(--espacio-l);
+}
+
+.aviso-cuenta {
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-m) auto 0;
+}
+
+.aviso-cuenta-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    margin-top: var(--espacio-m);
 }
 
 /* Tablets y pantallas medianas */
