@@ -16,7 +16,7 @@ export default function Login() {
 
   useEffect(() => {
     if (perfil) {
-      navigate(perfil.rol === 'empresa' ? '/empresa/vacantes' : '/', { replace: true })
+      navigate('/', { replace: true })
     }
   }, [perfil, navigate])
 

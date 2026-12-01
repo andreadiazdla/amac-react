@@ -6,6 +6,8 @@ import ListadoVacantes from './pages/ListadoVacantes'
 import Login from './pages/Login'
 import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroPendiente from './pages/RegistroPendiente'
+import RegistroEmpresa from './pages/RegistroEmpresa'
+import RegistroConfirmado from './pages/RegistroConfirmado'
 
 function App() {
   return (
@@ -13,8 +15,11 @@ function App() {
       <Route element={<LayoutAuth />}>
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<RegistroCandidato />} />
+         <Route path="/registro-empresa" element={<RegistroEmpresa />} />
         <Route path="/registro-pendiente" element={<RegistroPendiente />} />
+        <Route path="/registro-confirmado" element={<RegistroConfirmado />} />
       </Route>
+      
 
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<ListadoVacantes />} />
