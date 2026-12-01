@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import LayoutAuth from './components/LayoutAuth'
 import LayoutPrincipal from './components/LayoutPrincipal'
 import ListadoVacantes from './pages/ListadoVacantes'
+import DetalleVacante from './pages/DetalleVacante'
 import Login from './pages/Login'
 import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroPendiente from './pages/RegistroPendiente'
@@ -15,14 +16,14 @@ function App() {
       <Route element={<LayoutAuth />}>
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<RegistroCandidato />} />
-         <Route path="/registro-empresa" element={<RegistroEmpresa />} />
+        <Route path="/registro-empresa" element={<RegistroEmpresa />} />
         <Route path="/registro-pendiente" element={<RegistroPendiente />} />
         <Route path="/registro-confirmado" element={<RegistroConfirmado />} />
       </Route>
-      
 
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<ListadoVacantes />} />
+        <Route path="/vacantes/:id" element={<DetalleVacante />} />
       </Route>
     </Routes>
   )
