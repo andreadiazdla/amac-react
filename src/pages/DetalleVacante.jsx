@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import InfoVacante from '../components/InfoVacante'
+import { useAuth } from '../context/AuthContext'
+import { estadoUsuario, obtenerVacantesAplicadas, postular } from '../lib/postulacion'
 
 function DetalleVacante() {
     const { id } = useParams()
@@ -10,6 +12,11 @@ function DetalleVacante() {
     const [vacante, setVacante] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [hayError, setHayError] = useState(false)
+
+    const { perfil, cargando : cargandoSesion } = useAuth()
+    const estado = estadoUsuario(perfil, cargandoSesion)
+    const candidatoId = perfil?.rol === 'candidato' ? perfil.id : null
+    const [aplicadas, setAplicadas] = useState([])
 
     useEffect(() => {
         if (!idValido) return
@@ -49,6 +56,30 @@ function DetalleVacante() {
         document.title = vacante ? `${vacante.titulo} | AMAC` : 'Vacante | AMAC'
     }, [vacante])
 
+    useEffect(() => {
+        if (!candidatoId) return
+
+        let ignorar = false
+
+        obtenerVacantesAplicadas(candidatoId).then((ids) => {
+            if (!ignorar) setAplicadas(ids)
+        })
+
+        return () => {
+            ignorar = true
+        }
+    }, [candidatoId])
+
+    async function manejarPostular() {
+        const resultado = await postular(vacante.id, perfil.id)
+
+        if (resultado.ok) {
+            setAplicadas((anteriores) => [...anteriores, vacante.id])
+        }
+
+        return resultado
+    }
+
     const noDisponible = (
         <div role="status">
             <h1 className="titulo-pagina">Vacante no disponible</h1>
@@ -71,7 +102,14 @@ function DetalleVacante() {
     } else if (!vacante) {
         contenido = noDisponible
     } else {
-        contenido = <InfoVacante vacante={vacante} />
+        contenido = (
+            <InfoVacante
+                vacante={vacante}
+                estado={estado}
+                yaAplico={candidatoId !== null && aplicadas.includes(vacante.id)}
+                onPostular={manejarPostular}
+            />
+        )
     }
 
     return (

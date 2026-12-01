@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import TarjetaVacante from '../components/TarjetaVacante'
 import BarraBusqueda from '../components/BarraBusqueda'
+import { useAuth } from '../context/AuthContext'
+import AvisoCuenta from '../components/AvisoCuenta'
+import { estadoUsuario, obtenerVacantesAplicadas, postular } from '../lib/postulacion'
 
 function ListadoVacantes() {
     const [vacantes, setVacantes] = useState([])
@@ -10,6 +13,11 @@ function ListadoVacantes() {
     const [busqueda, setBusqueda] = useState('')
     const [horarios, setHorarios] = useState([])
     const [categorias, setCategorias] = useState([])
+
+    const { perfil, cargando: cargandoSesion } = useAuth()
+    const estado = estadoUsuario(perfil, cargandoSesion)
+    const candidatoId = perfil?.rol === 'candidato' ? perfil.id : null
+    const [aplicadas, setAplicadas] = useState([])
 
     useEffect(() => {
         let ignorar = false
@@ -61,6 +69,18 @@ function ListadoVacantes() {
     }, [busqueda, horarios, categorias])
 
     useEffect(() => {
+        if(!candidatoId) return
+        let ignorar = false
+        obtenerVacantesAplicadas(candidatoId).then((ids) => {
+            if (!ignorar) setAplicadas(ids)
+        })
+
+        return () => {
+            ignorar = true
+        }
+    }, [candidatoId])
+
+    useEffect(() => {
         document.title = 'Buscar Empleos | AMAC'
     }, [])
 
@@ -70,6 +90,16 @@ function ListadoVacantes() {
         setBusqueda('')
         setHorarios([])
         setCategorias([])
+    }
+
+    async function manejarPostular(vacanteId) {
+        const resultado = await postular(vacanteId, perfil.id)
+
+        if (resultado.ok) {
+            setAplicadas((anteriores) => [...anteriores, vacanteId])
+        }
+
+        return resultado
     }
 
     let contenido
@@ -88,7 +118,13 @@ function ListadoVacantes() {
         contenido = (
         <section className="vacantes" aria-label="Listado de vacantes">
             {vacantes.map((vacante) => (
-                <TarjetaVacante key={vacante.id} vacante={vacante} />
+                <TarjetaVacante 
+                    key={vacante.id} 
+                    vacante={vacante} 
+                    estado={estado}
+                    yaAplico={candidatoId !== null && aplicadas.includes(vacante.id)}
+                    onPostular={ () => manejarPostular(vacante.id)}
+                />
             ))}
         </section>
         )
@@ -106,6 +142,7 @@ function ListadoVacantes() {
             onCambiarCategorias={setCategorias}
             onLimpiar={limpiarFiltros}
             />
+        <AvisoCuenta estado={estado} />
         {contenido}
         </div>
     )
