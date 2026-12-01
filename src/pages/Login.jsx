@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 
+const RUTA_EMPRESA = '/empresa/vacantes'
 export default function Login() {
   const navigate = useNavigate()
   const { perfil } = useAuth()
@@ -14,11 +15,11 @@ export default function Login() {
   const [mensaje, setMensaje] = useState('')
   const [enviando, setEnviando] = useState(false)
 
-  useEffect(() => {
-    if (perfil) {
-      navigate('/', { replace: true })
-    }
-  }, [perfil, navigate])
+ useEffect(() => {
+  if (perfil) {
+    navigate(perfil.rol === 'empresa' ? RUTA_EMPRESA : '/', { replace: true })
+  }
+}, [perfil, navigate])
 
   async function manejarEnvio(evento) {
     evento.preventDefault()
