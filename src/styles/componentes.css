@@ -220,7 +220,7 @@
     align-items: center;
     justify-content: center;
 
-    border-radius: 0.25rem;
+    border-radius: 1rem;
 
     padding: 0.125rem var(--espacio-s);
 
@@ -269,6 +269,11 @@
     padding: var(--espacio-m);
     border-radius: var(--radio);
     background-color: var(--color-amarillo-claro);
+    margin-bottom: var(--espacio-m);
+}
+
+.aviso-contenido {
+    margin-bottom: 1rem;
 }
 
 .aviso-info {
@@ -297,7 +302,11 @@
     font-weight: 700;
 }
 
-@media (min-width: 64rem) {
+.aviso .botones .btn{
+    width: 100%;
+}
+
+@media (min-width: 48rem) {
     .aviso-telefono,
     .aviso-enviada {
         font-size: var(--texto-base);
@@ -307,8 +316,11 @@
     .solicitudes-boton {
         display: none;
     }
-}
 
+    .aviso .botones .btn {
+        width: fit-content;
+    }
+}
 
 /* ==========================================================================
    6. TARJETAS
@@ -344,6 +356,8 @@
 .tarjeta-acciones {
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: var(--espacio-m);
     width: 100%;
 }
@@ -379,9 +393,8 @@
     .tarjeta {
         flex-direction: row;
         justify-content: space-between;
-        align-items: center;
+        align-items: stretch;
         gap: var(--espacio-m);
-
         flex-wrap: wrap;
     }
 
@@ -391,8 +404,9 @@
     }
 
     .tarjeta-acciones {
-        width: 13.125rem; /* 210px */
+        width: 13.125rem;
         align-items: flex-end;
+        justify-content: space-between;
         gap: var(--espacio-s);
     }
 

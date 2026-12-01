@@ -19,7 +19,7 @@
 
 .principal {
     max-width: 75rem;
-    margin: var(--espacio-m) auto;
+    margin: 0 auto;
 }
 
 .contenedor {
@@ -37,10 +37,6 @@
 /* ==========================================================================
    2. ENCABEZADO DE PÁGINA
    ========================================================================== */
-
-.titulo-pagina {
-    padding-bottom: var(--espacio-m);
-}
 
 .encabezado-pagina {
     padding: var(--espacio-m) 0;
@@ -69,10 +65,12 @@
    ========================================================================== */
 
 .header {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    background-color: var(--color-blanco);
+position: sticky;
+top: 0;
+z-index: 100;
+width: 100%;
+background-color: var(--color-blanco);
+box-shadow: var(--sombra);
 }
 
 .barra {
@@ -218,10 +216,6 @@ body {
    4. FOOTER
    ========================================================================== */
    
-   /* ==========================================================================
-      4. FOOTER
-      ========================================================================== */
-   
 .pie {
     background-color: var(--color-azul-marino);
     color: var(--color-blanco);
@@ -231,7 +225,7 @@ body {
 .pie-contenido {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.5rem 1.5rem;
+    gap: 0.1rem 1.5rem;
 }
 
 /* AMAC ocupa toda la primera fila en celular */
@@ -247,7 +241,8 @@ body {
 /* Acento coral para los títulos de navegación y ayuda */
 .pie nav .pie-titulo,
 .pie-ayuda .pie-titulo {
-    color: var(--color-coral);
+    color: var(--color-amarillo-claro);
+    margin-top: var(--espacio-m)
 }
 
 .pie-texto {
@@ -257,7 +252,7 @@ body {
 
 .pie-lista {
     list-style: none;
-    margin: 0;
+    margin: 0.5;
     padding: 0;
 }
 
@@ -305,6 +300,98 @@ color: var(--color-blanco);
 
     .pie-legal {
         grid-column: 1 / -1;
+    }
+}
+
+
+/* ==========================================================================
+   5. GRIDS
+   ========================================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+}
+
+.solicitudes {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+    padding-bottom: var(--espacio-m);
+}
+
+.titulo-vacantes {
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-m) auto 0;
+    padding-bottom: 0;
+}
+
+.herramientas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: calc(100% - 2rem);
+    max-width: 75rem;
+    margin: var(--espacio-s) auto 0;
+    padding-top: var(--espacio-s);
+    padding-bottom: var(--espacio-s);
+}
+
+.filtros {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-m);
+    width: 100%;
+}
+
+.vacantes {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espacio-m);
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-m) auto var(--espacio-l);
+}
+
+/* Tablets y pantallas medianas */
+@media (min-width: 48rem) {
+    .herramientas {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .filtros {
+        flex: 1 1 20rem;
+    }
+
+    .vacantes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Pantallas grandes */
+@media (min-width: 64rem) {
+    .herramientas {
+        margin-top: var(--espacio-s);
+        flex-direction: row;
+    }
+
+    .filtros {
+        flex: 0 1 25rem;
+    }
+
+    .vacantes {
+        gap: 1.5rem;
+        margin-top: var(--espacio-m);
     }
 }
 
