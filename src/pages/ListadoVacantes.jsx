@@ -5,6 +5,7 @@ import BarraBusqueda from '../components/BarraBusqueda'
 import { useAuth } from '../context/AuthContext'
 import AvisoCuenta from '../components/AvisoCuenta'
 import { estadoUsuario, obtenerVacantesAplicadas, postular } from '../lib/postulacion'
+import Decoracion from '../components/Decoracion'
 
 function ListadoVacantes() {
     const [vacantes, setVacantes] = useState([])
@@ -18,6 +19,7 @@ function ListadoVacantes() {
     const estado = estadoUsuario(perfil, cargandoSesion)
     const candidatoId = perfil?.rol === 'candidato' ? perfil.id : null
     const [aplicadas, setAplicadas] = useState([])
+    const [reinicio, setReinicio] = useState(0)
 
     useEffect(() => {
         let ignorar = false
@@ -90,6 +92,7 @@ function ListadoVacantes() {
         setBusqueda('')
         setHorarios([])
         setCategorias([])
+        setReinicio((anterior) => anterior + 1)
     }
 
     async function manejarPostular(vacanteId) {
@@ -113,7 +116,41 @@ function ListadoVacantes() {
         </p>
         )
     } else if (vacantes.length === 0) {
-        contenido = <p role="status">No hay vacantes para mostrar.</p>
+        contenido = (
+            <div className="sin-resultados">
+                <img
+                    className="ilustracion"
+                    src="/img/sin-vacantes.png"
+                    width="450"
+                    height="356"
+                    alt=""
+                />
+
+                <section className="aviso aviso-info" role="status">
+                    <h2 className="aviso-titulo">No hay vacantes para mostrar</h2>
+
+                    {hayFiltros ? (
+                        <p>
+                            No encontramos vacantes con esas palabras o filtros. Prueba
+                            cambiando lo que escribiste en el buscador o los filtros de
+                            horario y categoría.
+                        </p>
+                    ) : (
+                        <p>Por ahora no hay vacantes disponibles. Vuelve pronto.</p>
+                    )}
+
+                    {hayFiltros && (
+                        <button
+                            type="button"
+                            className="btn btn-primario"
+                            onClick={limpiarFiltros}
+                        >
+                            Ver todas las vacantes
+                        </button>
+                    )}
+                </section>
+            </div>
+        )
     } else {
         contenido = (
         <section className="vacantes" aria-label="Listado de vacantes">
@@ -131,12 +168,15 @@ function ListadoVacantes() {
     }
 
     return (
-        <div>
+        <div className="pagina-vacantes">
+            <Decoracion />
+
             <h1 className="titulo-pagina titulo-vacantes">Vacantes disponibles</h1>
             <p className="descripcion-vacantes">
                 Empresas que valoran tu experiencia. Busca por puesto o ubicación, o usa los filtros.
             </p>
             <BarraBusqueda
+                key={reinicio}
                 horarios={horarios}
                 categorias={categorias}
                 hayFiltros={hayFiltros}

@@ -46,7 +46,7 @@ function Header() {
               <span>Contáctanos</span>
             </a>
 
-            <div
+            <button
               type="button"
               className="btn btn-menu"
               aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
@@ -59,7 +59,7 @@ function Header() {
               ) : (
                 <Menu className="icono" aria-hidden="true" />
               )}
-            </div>
+            </button>
           </div>
         </div>
 

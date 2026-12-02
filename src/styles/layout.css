@@ -409,6 +409,17 @@ color: var(--color-blanco);
     width: 100%;
 }
 
+.sin-resultados {
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-m) auto var(--espacio-l);
+}
+
+.sin-resultados .ilustracion {
+    width: min(100%, 28rem);
+    height: auto;
+}
+
 @media (min-width: 23.4375rem) {
     .aviso-cuenta-botones .btn {
         width: fit-content;
@@ -436,10 +447,12 @@ color: var(--color-blanco);
     .descripcion-vacantes,
     .herramientas,
     .aviso-cuenta,
+    .sin-resultados,
     .vacantes {
         width: 90%;
     }
 }
+
 
 /* Pantallas grandes */
 @media (min-width: 64rem) {
@@ -461,6 +474,7 @@ color: var(--color-blanco);
     .descripcion-vacantes,
     .herramientas,
     .aviso-cuenta,
+    .sin-resultados,
     .vacantes {
         width: 84%;
     }
