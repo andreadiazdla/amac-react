@@ -55,7 +55,7 @@ function FiltroOpciones({ titulo, icono: Icono, opciones, seleccionadas, onAplic
 
                         <button
                             type="button"
-                            className="btn btn-terciario"
+                            className="btn btn-terciario filtro-cerrar"
                             aria-label="Cerrar sin aplicar"
                             onClick={cerrar}
                         >

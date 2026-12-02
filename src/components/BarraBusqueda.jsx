@@ -38,7 +38,11 @@ function BarraBusqueda({
 
                 <span className="separador" aria-hidden="true"></span>
 
-                <button className="btn btn-primario buscar-boton" type="submit">
+                <button 
+                    className="btn btn-primario buscar-boton" 
+                    type="submit"
+                    aria-label="Buscar"
+                >
                     <span>Buscar</span>
                     <Search className="icono" aria-hidden="true" />
                 </button>

@@ -9,7 +9,7 @@ export default function LayoutPrincipal() {
         <div className="layout-principal">
             <Header />
 
-            <main id="principal" className="principal">
+            <main id="principal" className="principal contenido-principal" tabIndex={-1}>
                 <Outlet />
             </main>
 

@@ -64,7 +64,7 @@ function SolicitudesRecibidas() {
   }
 
   return (
-    <main id="principal" className="principal">
+    <div className="principal pagina-empresa">
       <div className="contenedor">
         <div className="encabezado-pagina encabezado-solicitudes">
           <h1 className="titulo-pagina">Solicitudes de todas las vacantes</h1>
@@ -73,7 +73,7 @@ function SolicitudesRecibidas() {
 
         {contenido}
       </div>
-    </main>
+    </div>
   );
 }
 
