@@ -91,7 +91,7 @@ function SolicitudesVacantes() {
   }
 
   return (
-    <main id="principal" className="principal">
+    <div className="principal pagina-empresa">
       <div className="contenedor">
         <div className="encabezado-pagina encabezado-solicitudes">
           <h1 className="titulo-pagina">Solicitudes de la vacante {tituloVacante}</h1>
@@ -100,7 +100,7 @@ function SolicitudesVacantes() {
 
         {contenido}
       </div>
-    </main>
+    </div>
   );
 }
 

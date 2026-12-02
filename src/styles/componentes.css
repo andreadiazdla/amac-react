@@ -398,6 +398,27 @@
     flex: 1 1 8rem;
 }
 
+@media (width < 48rem) {
+    .pagina-empresa .campo :is(input, select, textarea) {
+        width: 100%;
+        min-width: 0;
+        min-height: 3rem;
+    }
+
+    .pagina-empresa .opciones {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .pagina-empresa .solicitud-decision .btn {
+        flex-basis: 100%;
+    }
+
+    .pagina-empresa .encabezado-pagina-accion .btn {
+        width: 100%;
+    }
+}
+
 @media (min-width: 48rem) {
     .tarjeta {
         flex-direction: row;

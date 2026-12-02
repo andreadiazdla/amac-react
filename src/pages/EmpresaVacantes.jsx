@@ -31,7 +31,7 @@ function EmpresaVacantes() {
   }
 
   return (
-    <main id="principal" className="principal">
+    <div className="principal pagina-empresa">
       <div className="contenedor">
         <div className="encabezado-pagina encabezado-pagina-accion">
           <div><h1 className="titulo-pagina">Vacantes</h1><p>Consulta todas tus vacantes.</p></div>
@@ -46,7 +46,7 @@ function EmpresaVacantes() {
           {vacantes.map(vacante => <TarjetaVacanteEmpresa key={vacante.id} vacante={vacante} actualizarVacante={actualizarVacante} />)}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 export default EmpresaVacantes;

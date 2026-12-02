@@ -291,7 +291,7 @@ function PublicarVacante() {
   }
 
   return (
-    <main id="principal" className="principal">
+    <div className="principal pagina-empresa">
       <div className="atras-detalle">
         <Link to="/empresa-vacantes" className="btn btn-secundario">Atrás</Link>
       </div>
@@ -303,7 +303,7 @@ function PublicarVacante() {
 
         {contenido}
       </div>
-    </main>
+    </div>
   );
 }
 
