@@ -40,7 +40,13 @@ function EmpresaVacantes() {
         {cargando && <p role="status">Cargando vacantes…</p>}
         {error && <p role="alert">{error}</p>}
         {!cargando && !error && vacantes.length === 0 && (
-          <section className="aviso aviso-info"><h2>No hay vacantes para mostrar</h2><p>Te invitamos a agregar una nueva vacante.</p></section>
+          <div>
+            <img className="ilustracion" src="/img/sin-vacantes.png" width="450" height="356" alt="" />
+            <section className="aviso aviso-info">
+              <h2 className="aviso-titulo">No hay vacantes para mostrar</h2>
+              <p>Te invitamos a agregar una nueva vacante.</p>
+            </section>
+          </div>
         )}
         <div className="grid">
           {vacantes.map(vacante => <TarjetaVacanteEmpresa key={vacante.id} vacante={vacante} actualizarVacante={actualizarVacante} />)}
