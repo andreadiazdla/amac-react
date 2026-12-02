@@ -460,7 +460,8 @@
 }
 
 .ubicacion,
-.jornada {
+.jornada,
+.medio-telefono {
     display: flex;
     align-items: center;
     gap: var(--espacio-s);
@@ -482,6 +483,11 @@
     width: 100%;
 }
 
+@media (min-width: 48rem) {
+    .btn-llamar {
+        display: none;
+    }
+}
 
 @media (min-width: 64rem) {
     .vacante {
