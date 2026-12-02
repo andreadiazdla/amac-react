@@ -46,3 +46,8 @@ export async function postular(vacanteId, candidatoId) {
 
     return { ok: false, mensaje: 'No pudimos enviar tu solicitud. Intenta de nuevo.' }
 }
+
+export function medioPostulacion(vacante) {
+    if (vacante.medio_postulacion) return vacante.medio_postulacion
+    return vacante.telefono_contacto ? 'ambos' : 'plataforma'
+}

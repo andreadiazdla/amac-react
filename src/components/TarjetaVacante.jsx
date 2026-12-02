@@ -1,9 +1,14 @@
-import { MapPin } from 'lucide-react'
+import { MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import BotonPostular from './BotonPostular'
+import { medioPostulacion } from '../lib/postulacion'
+
 
 function TarjetaVacante({ vacante, estado, yaAplico, onPostular }) {
     const sueldo = Number(vacante.sueldo).toLocaleString('es-MX')
+    const medio = medioPostulacion(vacante)
+    const telefono = vacante.telefono_contacto
+    const soloTelefono = medio === 'telefono' && telefono
 
     return (
         <article className="vacante">
@@ -27,36 +32,51 @@ function TarjetaVacante({ vacante, estado, yaAplico, onPostular }) {
                     <p>
                         <b>${sueldo} MXN al mes</b>
                     </p>
+
+                    {medio === 'ambos' && (
+                        <p className="medio-telefono">
+                            <Phone className="icono" aria-hidden="true" />
+                            <span>También por teléfono</span>
+                        </p>
+                    )}
                 </div>
             </div>
 
-            {vacante.telefono_contacto && (
-                <aside className="aviso-telefono" aria-label="Medios de postulación">
-                    <p>{vacante.medio_postulacion === 'telefono'
-                        ? 'La empresa acepta postulaciones por teléfono.'
-                        : 'La empresa acepta postulaciones por la plataforma o por teléfono.'}</p>
-                    <b>{vacante.telefono_contacto}</b>
+            {soloTelefono && (
+                <aside className="aviso-telefono" aria-label="Postulación por teléfono">
+                    <p>Esta empresa solo recibe postulaciones por teléfono.</p>
+                    <p>
+                        <b>{telefono}</b>
+                    </p>
                 </aside>
             )}
-
 
             <div className="acciones-vacante">
                 <Link
                     to={`/vacantes/${vacante.id}`}
                     className="btn btn-terciario"
                     aria-label={`Ver más sobre ${vacante.titulo}`}
-                    >
+                >
                     Ver más
                 </Link>
 
-{vacante.medio_postulacion !== 'telefono' && (
-    <BotonPostular
-        estado={estado}
-        yaAplico={yaAplico}
-        titulo={vacante.titulo}
-        onPostular={onPostular}
-    />
-)}
+                {soloTelefono ? (
+                    <a
+                        href={`tel:${telefono.replace(/\s/g, '')}`}
+                        className="btn btn-primario btn-llamar"
+                        aria-label={`Llamar al ${telefono} para ${vacante.titulo}`}
+                    >
+                        <Phone className="icono" aria-hidden="true" />
+                        <span>Llamar</span>
+                    </a>
+                ) : (
+                    <BotonPostular
+                        estado={estado}
+                        yaAplico={yaAplico}
+                        titulo={vacante.titulo}
+                        onPostular={onPostular}
+                    />
+                )}
             </div>
         </article>
     )
