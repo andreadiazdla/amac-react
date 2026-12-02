@@ -27,7 +27,7 @@ Se necesita Node 20 o más.
 Cuentas de prueba
 
 - Candidato aprobado: user@example.com / 1234567PRUEBA
-- Candidato sin aprobar: ejemplosinaprobar@ejemplo.com / 123456789NOAPROBADO
+- Candidato sin aprobar: candidato.prueba@example.com / Prueba123
 - Empresa (Grupo Empresarial del Norte): norte.prueba@amac.com / AmacNorte2026
 - Empresa (Centro Médico San José): sanjose.prueba@amac.com / AmacSanJose2026
 
