@@ -8,17 +8,17 @@ function TarjetaSolicitud({ solicitud, onCancelar }) {
   return (
     <article className="tarjeta">
       <div className="tarjeta-contenido">
-        <h2 className="tarjeta-titulo">{solicitud.titulo}</h2>
-        <p>{solicitud.empresa}</p>
-        <p><strong>Fecha de aplicación: </strong>{solicitud.fecha}</p>
+        <h2 className="tarjeta-titulo">{solicitud.vacante?.titulo}</h2>
+        <p>{solicitud.vacante?.empresa?.nombre}</p>
+        <p><strong>Fecha de aplicación: </strong>{new Date(solicitud.creada_en).toLocaleDateString('es-MX')}</p>
       </div>
 
       <div className="tarjeta-acciones">
-        <span className={`estado estado-${solicitud.claseEstado}`}>
+        <span className={`estado estado-${solicitud.estatus}`}>
           {solicitud.estatus}
         </span>
 
-        {solicitud.claseEstado === 'pendiente' && !mostrarConfirmacion && (
+        {solicitud.estatus === 'pendiente' && !mostrarConfirmacion && (
           <button
             type="button"
             className="btn btn-terciario"

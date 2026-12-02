@@ -1,4 +1,6 @@
 import { MapPin, Phone } from 'lucide-react'
+import AvisoCuenta from './AvisoCuenta'
+import BotonPostular from './BotonPostular'
 
 function separarLineas(texto) {
     return texto.split('\n')
@@ -6,7 +8,7 @@ function separarLineas(texto) {
     .filter((linea) => linea !== '')
 }
 
-function InfoVacante({ vacante }) {
+function InfoVacante({ vacante, estado, yaAplico, onPostular }) {
     const sueldo = Number(vacante.sueldo).toLocaleString('es-MX')
     const requisitos = separarLineas(vacante.requisitos)
     const prestaciones = separarLineas(vacante.prestaciones)
@@ -83,9 +85,26 @@ function InfoVacante({ vacante }) {
                 </aside>
             )}
 
-            {vacante.medio_postulacion !== 'telefono' && <button type="button" className="btn btn-primario postular-detalle">
-                Postularme
-            </button>}
+            {estado !== 'no-candidato' && (
+                <div className="acciones-detalle">
+                    {yaAplico && (
+                        <div className="aviso aviso-info">
+                            <p className="aviso-titulo">¡Solicitud enviada!</p>
+                            <p>Tu postulación quedó registrada en Mis solicitudes.</p>
+                        </div>
+                    )}
+
+                    <AvisoCuenta estado={estado} />
+
+                    <BotonPostular
+                        estado={estado}
+                        yaAplico={yaAplico}
+                        titulo={vacante.titulo}
+                        onPostular={onPostular}
+                        confirmacion={false}
+                    />
+                </div>
+            )}
         </article>
     )
 }

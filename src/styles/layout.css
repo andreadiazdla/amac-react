@@ -18,8 +18,20 @@
    1. CONTENEDORES
    ========================================================================== */
 
+.layout-principal {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
 .principal {
-    max-width: 75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
     margin: 0 auto;
 }
 
@@ -28,13 +40,15 @@
 }
 
 .contenedor {
+    width: 100%;
+    max-width: none;
     margin: 0 auto;
     padding: 0 var(--espacio-m);
 }
 
 @media (min-width: 48rem) {
     .contenedor {
-        padding: 0 3rem;
+        padding: 0 var(--espacio-l);
     }
 }
 
@@ -88,7 +102,6 @@ box-shadow: var(--sombra);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 1rem;
 }
 
 .logo img {
@@ -132,6 +145,7 @@ box-shadow: var(--sombra);
 }
 
 .menu a,
+.menu .menu-usuario,
 .menu .menu-cerrar-sesion {
     display: flex;
     flex-direction: row;
@@ -148,6 +162,10 @@ box-shadow: var(--sombra);
     background: none;
     border: none;
     cursor: pointer;
+}
+
+.menu .menu-usuario {
+    cursor: default;
 }
 
 .menu a[aria-current="page"] {
@@ -195,6 +213,7 @@ body {
     }
 
     .menu a, 
+    .menu-usuario,
     .menu-cerrar-sesion {
         flex: 0 1 auto;
         flex-direction: row;
@@ -222,6 +241,7 @@ body {
     }
 
     .header .menu a .icono,
+    .header .menu .menu-usuario .icono,
     .header .menu .menu-cerrar-sesion .icono  {
         display: none;
     }
@@ -258,7 +278,7 @@ body {
 /* Acento coral para los títulos de navegación y ayuda */
 .pie nav .pie-titulo,
 .pie-ayuda .pie-titulo {
-    color: var(--color-amarillo-claro);
+    color: var(--color-coral);
     margin-top: var(--espacio-m)
 }
 
@@ -303,11 +323,9 @@ color: var(--color-blanco);
 
     .pie-contenido {
         display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        grid-template-columns: 3fr 1fr 1fr 1fr;
         gap: 2rem;
-
         width: 100%;
-        max-width: 75rem;
         margin-inline: auto;
     }
 
@@ -370,11 +388,24 @@ color: var(--color-blanco);
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: stretch;
     gap: var(--espacio-m);
     width: calc(100% - 1.5rem);
     max-width: 70rem;
     margin: var(--espacio-m) auto var(--espacio-l);
+}
+
+.aviso-cuenta {
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-m) auto 0;
+}
+
+.aviso-cuenta-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    margin-top: var(--espacio-m);
 }
 
 /* Tablets y pantallas medianas */

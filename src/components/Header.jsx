@@ -11,6 +11,7 @@ function Header() {
   const cerrarMenu = () => setMenuAbierto(false)
   const navigate = useNavigate()
   const { sesion, perfil } = useAuth()
+
   const esEmpresa = perfil?.rol === 'empresa'
 
   async function cerrarSesion() {
@@ -79,17 +80,25 @@ function Header() {
             <span>Solicitudes</span>
           </NavLink>
 
-          <NavLink to="/login" onClick={cerrarMenu}>
-            <UserRound className="icono" aria-hidden="true" />
-            <span>Mi perfil</span>
-          </NavLink>
-
-          {sesion && (
-            <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
-              <LogOut className="icono" aria-hidden="true" />
-              <span>Cerrar sesión</span>
-               </button>
+          {sesion ? (
+            <>
+              {perfil && (
+                <span className="menu-usuario">
+                  <UserRound className="icono" aria-hidden="true" />
+                  <span>{perfil.nombre}</span>
+                </span>
               )}
+              <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
+                <LogOut className="icono" aria-hidden="true" />
+                <span>Cerrar sesión</span>
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" onClick={cerrarMenu}>
+              <UserRound className="icono" aria-hidden="true" />
+              <span>Iniciar sesión</span>
+            </NavLink>
+          )}
         </nav>
       </header>
     </>

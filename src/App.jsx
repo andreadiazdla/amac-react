@@ -15,6 +15,9 @@ import EmpresaVacantes from "./pages/EmpresaVacantes";
 import SolicitudesRecibidas from "./pages/SolicitudesRecibidas";
 import SolicitudesVacantes from "./pages/SolicitudesVacantes";
 import PublicarVacante from "./pages/PublicarVacante";
+import RutaProtegida from './components/RutaProtegida'
+
+
 
 function App() {
   return (
@@ -32,6 +35,7 @@ function App() {
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<ListadoVacantes />} />
         <Route path="/vacantes/:id" element={<DetalleVacante />} />
+
         <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
         <Route element={<RutaProtegida rol="empresa"><Outlet /></RutaProtegida>}>
           <Route path="/empresa/vacantes" element={<EmpresaVacantes />} />
@@ -41,6 +45,8 @@ function App() {
           <Route path="/publicar-vacante" element={<PublicarVacante key="publicar" />} />
           <Route path="/publicar-vacante/:id" element={<PublicarVacante key="editar" />} />
         </Route>
+
+        <Route path="/mis-solicitudes" element={<RutaProtegida rol="candidato"> <MisSolicitudes /> </RutaProtegida>}/>
       </Route>
     </Routes>
 
