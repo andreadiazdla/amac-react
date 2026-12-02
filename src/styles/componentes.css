@@ -20,6 +20,7 @@
    17. ELEMENTOS DE APOYO
    18. FILTROS (POPUP)
    19. POSTULACIÓN
+   20. DECORACIÓN DE FONDO
 */
 
 /* ==========================================================================
@@ -703,6 +704,7 @@
 @media (min-width: 64rem) {
     .buscador {
         border-radius: 2rem;
+        max-width: none;
     }
 
     .buscar-icono {
@@ -1172,6 +1174,14 @@
     margin-bottom: var(--espacio-m);
 }
 
+.filtro-encabezado .filtro-cerrar {
+    flex: none;
+    width: 3rem;
+    min-width: 3rem;
+    height: 3rem;
+    padding: 0;
+}
+
 .filtro-opciones {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -1237,5 +1247,120 @@
 
 .acciones-detalle .aviso-cuenta {
     width: 100%;
+    max-width: none;
     margin: 0;
+}
+
+@media (min-width: 23.4375rem) {
+    .acciones-detalle .aviso-cuenta-botones .btn {
+        width: fit-content;
+    }
+}
+
+/* ==========================================================================
+   20. DECORACIÓN DE FONDO
+   ========================================================================== */
+
+.pagina-vacantes {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+}
+
+.decoracion {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.figura {
+    position: absolute;
+    display: block;
+    width: var(--tam);
+    height: var(--tam);
+    opacity: 0.07;
+}
+
+.figura-azul {
+    color: var(--color-azul-marino);
+}
+
+.figura-coral {
+    color: var(--color-coral);
+}
+
+.anillo {
+    border: calc(var(--tam) * 0.13) solid currentColor;
+    border-radius: 50%;
+}
+
+.angulo {
+    border-top: calc(var(--tam) * 0.12) solid currentColor;
+    border-left: calc(var(--tam) * 0.12) solid currentColor;
+    transform: rotate(var(--giro, 45deg));
+}
+
+.figura-1 { --tam: 8rem; top: 0; right: -3rem; }
+.figura-2 { --tam: 2.5rem; top: 4%; left: 55%; --giro: 25deg; }
+.figura-3 { --tam: 6rem; top: 9%; left: -3rem; }
+.figura-4 { --tam: 12rem; top: 35%; right: -6rem; --giro: 70deg; }
+.figura-5 { --tam: 10rem; top: 55%; left: -5rem; }
+.figura-6 { --tam: 14rem; top: 78%; right: -7rem; }
+
+.figura-7,
+.figura-8,
+.figura-9,
+.figura-10,
+.figura-11,
+.figura-12,
+.figura-13 {
+    display: none;
+}
+
+/* Tablets */
+@media (min-width: 48rem) {
+    .figura-1 { --tam: 15rem; top: 0; right: -6rem; }
+    .figura-2 { --tam: 4rem; top: 11%; left: 1.5rem; }
+    .figura-3 { --tam: 9rem; top: 27%; left: -4rem; }
+    .figura-4 { --tam: 6rem; top: 44%; right: -1.5rem; }
+    .figura-5 { --tam: 4.5rem; top: 58%; left: 0.5rem; }
+    .figura-6 { --tam: 16rem; top: 70%; right: -8rem; }
+
+    .figura-7,
+    .figura-8,
+    .figura-11,
+    .figura-12,
+    .figura-13 {
+        display: block;
+    }
+
+    .figura-11 { --tam: 5rem; top: 22%; left: 47%; }
+    .figura-12 { --tam: 3.5rem; top: 51%; left: 52%; --giro: 35deg; }
+    .figura-13 { --tam: 14rem; top: 74%; left: 58%; }
+    .figura-7 { --tam: 7rem; top: 86%; left: -2rem; }
+    .figura-8 { --tam: 3.5rem; top: 92%; right: 3rem; --giro: 10deg; }
+}
+
+/* Pantallas grandes */
+@media (min-width: 64rem) {
+    .figura-1 { --tam: 22rem; top: -2%; right: -8rem; }
+    .figura-2 { --tam: 5rem; top: 9%; left: 2%; }
+    .figura-3 { --tam: 13rem; top: 24%; left: -5rem; }
+    .figura-4 { --tam: 9rem; top: 37%; right: 1%; }
+    .figura-5 { --tam: 6rem; top: 52%; left: 6%; }
+    .figura-6 { --tam: 28rem; top: 60%; right: -12rem; }
+    .figura-7 { --tam: 10rem; top: 78%; left: -3rem; }
+    .figura-8 { --tam: 4rem; top: 88%; right: 8%; }
+
+    .figura-9,
+    .figura-10 {
+        display: block;
+    }
+
+    .figura-9 { --tam: 3.5rem; top: 31%; right: 7%; }
+    .figura-10 { --tam: 5rem; top: 94%; left: 12%; --giro: 60deg; }
+    .figura-11 { --tam: 7rem; top: 19%; left: 46%; }
+    .figura-12 { --tam: 4.5rem; top: 49%; left: 51%; }
+    .figura-13 { --tam: 20rem; top: 71%; left: 56%; }
 }

@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import InfoVacante from '../components/InfoVacante'
 import { useAuth } from '../context/AuthContext'
 import { estadoUsuario, obtenerVacantesAplicadas, postular } from '../lib/postulacion'
+import Decoracion from '../components/Decoracion'
 
 function DetalleVacante() {
     const { id } = useParams()
@@ -113,7 +114,9 @@ function DetalleVacante() {
     }
 
     return (
-        <>
+        <div className="pagina-vacantes">
+            <Decoracion />
+
             <div className="atras-detalle">
                 <Link to="/" className="btn btn-secundario">
                     Atrás
@@ -121,7 +124,7 @@ function DetalleVacante() {
             </div>
 
             <div className="contenedor">{contenido}</div>
-        </>
+        </div>
     )
 }
 
