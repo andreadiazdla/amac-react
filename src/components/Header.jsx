@@ -65,7 +65,7 @@ function Header() {
           </div>
         </div>
 
-        <nav
+                <nav
           id="navegacion-principal"
           className={`menu ${menuAbierto ? 'menu-abierto' : ''}`}
           aria-label="Navegación principal"
@@ -81,18 +81,10 @@ function Header() {
           </NavLink>
 
           {sesion ? (
-            <>
-              {perfil && (
-                <span className="menu-usuario">
-                  <UserRound className="icono" aria-hidden="true" />
-                  <span>Mi perfil</span>
-                </span>
-              )}
-              <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
-                <LogOut className="icono" aria-hidden="true" />
-                <span>Cerrar sesión</span>
-              </button>
-            </>
+            <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
+              <LogOut className="icono" aria-hidden="true" />
+              <span>Cerrar sesión</span>
+            </button>
           ) : (
             <NavLink to="/login" onClick={cerrarMenu}>
               <UserRound className="icono" aria-hidden="true" />
