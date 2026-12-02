@@ -247,7 +247,8 @@
     background-color: var(--color-coral);
 }
 
-.estado-revision {
+.estado-revision,
+.estado-enviada {
     background-color: var(--color-amarillo-claro);
 }
 
