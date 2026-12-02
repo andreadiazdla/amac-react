@@ -83,7 +83,7 @@ function TarjetaSolicitud({ solicitud, onCancelar }) {
             <button
               type="button"
               className="btn btn-primario"
-              onClick={() => onCancelar(solicitud.id)}
+              onClick={confirmarCancelacion}
               disabled={cancelando}
             >
               {cancelando ? 'Cancelando...' : 'Cancelar solicitud'}
