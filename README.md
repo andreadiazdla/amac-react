@@ -2,9 +2,6 @@ amac-react
 
 Bolsa de trabajo de AMAC para personas adultas mayores. Los candidatos buscan vacantes, se postulan y ven sus solicitudes. Las empresas publican vacantes y revisan quién se postuló.
 
-Vercel: COMPLETAR
-Video: COMPLETAR
-Diapositivas: COMPLETAR
 
 Integrantes
 
