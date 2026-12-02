@@ -1,7 +1,11 @@
 
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function Footer() {
+  const { perfil } = useAuth()
+  const esEmpresa = perfil?.rol === 'empresa'
+
   return (
     <footer className="pie" id="contacto">
       <div className="contenedor pie-contenido">
@@ -18,22 +22,24 @@ function Footer() {
 
           <ul className="pie-lista">
             <li>
-              <NavLink to="/" end className="pie-enlace">
-                Empleos
+              <NavLink to={esEmpresa ? '/empresa-vacantes' : '/'} end className="pie-enlace">
+                {esEmpresa ? 'Mis vacantes' : 'Empleos'}
               </NavLink>
             </li>
 
             <li>
-              <NavLink to="/mis-solicitudes" className="pie-enlace">
+              <NavLink to={esEmpresa ? '/solicitudes-recibidas' : '/mis-solicitudes'} className="pie-enlace">
                 Solicitudes
               </NavLink>
             </li>
 
-            <li>
-              <NavLink to="/login" className="pie-enlace">
-                Iniciar Sesión
-              </NavLink>
-            </li>
+{!esEmpresa && (
+  <li>
+    <NavLink to="/login" className="pie-enlace">
+      Iniciar sesión
+    </NavLink>
+  </li>
+)}
           </ul>
         </nav>
 
