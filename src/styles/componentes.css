@@ -385,6 +385,18 @@
     width: 100%;
 }
 
+.tarjeta-solicitud-recibida .tarjeta-acciones {
+    justify-content: flex-start;
+}
+
+.solicitud-experiencia {
+    white-space: pre-line;
+}
+
+.solicitud-decision .btn {
+    flex: 1 1 8rem;
+}
+
 @media (min-width: 48rem) {
     .tarjeta {
         flex-direction: row;
