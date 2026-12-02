@@ -694,6 +694,7 @@
 @media (min-width: 64rem) {
     .buscador {
         border-radius: 2rem;
+        max-width: none;
     }
 
     .buscar-icono {

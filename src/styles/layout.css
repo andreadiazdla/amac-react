@@ -350,7 +350,7 @@ color: var(--color-blanco);
     width: calc(100% - 1.5rem);
     max-width: 70rem;
     margin: var(--espacio-m) auto 0;
-    padding-bottom: 0;
+    padding: 0;
 }
 
 .herramientas {
@@ -359,11 +359,10 @@ color: var(--color-blanco);
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
-    width: calc(100% - 2rem);
-    max-width: 75rem;
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
     margin: var(--espacio-s) auto 0;
-    padding-top: var(--espacio-s);
-    padding-bottom: var(--espacio-s);
+    padding: var(--espacio-s) 0;
 }
 
 .filtros {
@@ -399,6 +398,16 @@ color: var(--color-blanco);
     margin-top: var(--espacio-m);
 }
 
+.aviso-cuenta-botones .btn {
+    width: 100%;
+}
+
+@media (min-width: 23.4375rem) {
+    .aviso-cuenta-botones .btn {
+        width: fit-content;
+    }
+}
+
 /* Tablets y pantallas medianas */
 @media (min-width: 48rem) {
     .herramientas {
@@ -414,6 +423,13 @@ color: var(--color-blanco);
     .vacantes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.5rem;
+    }
+
+    .titulo-vacantes,
+    .herramientas,
+    .aviso-cuenta,
+    .vacantes {
+        width: 90%;
     }
 }
 
@@ -432,7 +448,15 @@ color: var(--color-blanco);
         gap: 1.5rem;
         margin-top: var(--espacio-m);
     }
+
+    .titulo-vacantes,
+    .herramientas,
+    .aviso-cuenta,
+    .vacantes {
+        width: 84%;
+    }
 }
+
 
 /* ==========================================================================
    6. PÁGINA DE ERROR (404)
