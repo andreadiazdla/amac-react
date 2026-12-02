@@ -1,6 +1,7 @@
 import { MapPin, Phone } from 'lucide-react'
 import AvisoCuenta from './AvisoCuenta'
 import BotonPostular from './BotonPostular'
+import { medioPostulacion } from '../lib/postulacion'
 
 function separarLineas(texto) {
     return texto.split('\n')
@@ -13,6 +14,7 @@ function InfoVacante({ vacante, estado, yaAplico, onPostular }) {
     const requisitos = separarLineas(vacante.requisitos)
     const prestaciones = separarLineas(vacante.prestaciones)
     const telefono = vacante.telefono_contacto
+    const medio = medioPostulacion(vacante)
 
     return (
         <article className="vacante-ampliada">
@@ -68,15 +70,15 @@ function InfoVacante({ vacante, estado, yaAplico, onPostular }) {
 
             {telefono && (
                 <aside className="aviso-telefono" aria-label="Postulación por teléfono">
-                    <p>{vacante.medio_postulacion === 'telefono'
-                        ? 'Esta empresa recibe postulaciones por teléfono.'
+                    <p>{medio === 'telefono'
+                        ? 'Esta empresa solo recibe postulaciones por teléfono.'
                         : 'Esta empresa también recibe postulaciones por teléfono.'}</p>
                     <p>
                         <b>{telefono}</b>
                     </p>
                     <a
                         href={`tel:${telefono.replace(/\s/g, '')}`}
-                        className="btn btn-secundario"
+                        className="btn btn-secundario btn-llamar"
                         aria-label={`Llamar al ${telefono}`}
                     >
                         <Phone className="icono" aria-hidden="true" />
@@ -85,7 +87,7 @@ function InfoVacante({ vacante, estado, yaAplico, onPostular }) {
                 </aside>
             )}
 
-            {estado !== 'no-candidato' && (
+            {estado !== 'no-candidato' && !(medio === 'telefono' && telefono) && (
                 <div className="acciones-detalle">
                     {yaAplico && (
                         <div className="aviso aviso-info">
