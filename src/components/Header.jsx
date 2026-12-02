@@ -85,7 +85,7 @@ function Header() {
               {perfil && (
                 <span className="menu-usuario">
                   <UserRound className="icono" aria-hidden="true" />
-                  <span>{perfil.nombre}</span>
+                  <span>Mi perfil</span>
                 </span>
               )}
               <button type="button" className="menu-cerrar-sesion" onClick={cerrarSesion}>
