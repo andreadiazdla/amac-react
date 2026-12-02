@@ -1,5 +1,4 @@
 import { Link, Outlet } from 'react-router-dom'
-import { Phone } from 'lucide-react'
 import Header from './Header'
 
 export default function LayoutAuth() {

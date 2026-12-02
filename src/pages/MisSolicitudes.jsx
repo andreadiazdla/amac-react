@@ -47,13 +47,7 @@ function MisSolicitudes() {
             }
         }
 
-        if (sesion === undefined) return
-
-        if (sesion) {
-            cargarSolicitudes()
-        } else {
-            setCargando(false)
-        }
+        if (sesion) cargarSolicitudes()
 
     }, [sesion])
   
@@ -106,7 +100,7 @@ function MisSolicitudes() {
                 </div>
             )}
 
-            {cargando ? (
+            {sesion === undefined || (sesion && cargando) ? (
                 <p>Cargando solicitudes...</p>
             ) : !sesion ? (
                 <div className="aviso aviso-info aviso-contenido">
