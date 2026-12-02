@@ -15,7 +15,6 @@ import EmpresaVacantes from "./pages/EmpresaVacantes";
 import SolicitudesRecibidas from "./pages/SolicitudesRecibidas";
 import SolicitudesVacantes from "./pages/SolicitudesVacantes";
 import PublicarVacante from "./pages/PublicarVacante";
-import RutaProtegida from './components/RutaProtegida'
 
 
 
@@ -36,7 +35,6 @@ function App() {
         <Route path="/" element={<ListadoVacantes />} />
         <Route path="/vacantes/:id" element={<DetalleVacante />} />
 
-        <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
         <Route element={<RutaProtegida rol="empresa"><Outlet /></RutaProtegida>}>
           <Route path="/empresa/vacantes" element={<EmpresaVacantes />} />
           <Route path="/empresa-vacantes" element={<EmpresaVacantes />} />
