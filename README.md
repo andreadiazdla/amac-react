@@ -26,10 +26,10 @@ Se necesita Node 20 o más.
 
 Cuentas de prueba
 
-- Candidato aprobado: COMPLETAR / COMPLETAR
+- Candidato aprobado: user@example.com / 1234567PRUEBA
 - Candidato sin aprobar: COMPLETAR / COMPLETAR
-- Empresa (Grupo Empresarial del Norte): norte.prueba@amac.com / COMPLETAR
-- Empresa (Centro Médico San José): sanjose.prueba@amac.com / COMPLETAR
+- Empresa (Grupo Empresarial del Norte): norte.prueba@amac.com / AmacNorte2026
+- Empresa (Centro Médico San José): sanjose.prueba@amac.com / AmacSanJose2026
 
 Para aprobar un candidato se cambia aprobado a true en la tabla perfiles desde el Table Editor.
 
