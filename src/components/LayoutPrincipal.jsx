@@ -6,7 +6,7 @@ export default function LayoutPrincipal() {
   return (
     <>
       <Header />
-      <main id="principal" className="principal">
+      <main id="principal" className="principal contenido-principal">
         <Outlet />
       </main>
       <Footer />

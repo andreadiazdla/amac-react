@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 
@@ -29,6 +29,7 @@ function PublicarVacante() {
   const [errorCarga, setErrorCarga] = useState(false);
   const [mensajeError, setMensajeError] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const aceptaTelefono = datos.medio === "telefono" || datos.medio === "ambos";
 
   // Título de la pestaña del navegador
   useEffect(() => {
@@ -37,16 +38,13 @@ function PublicarVacante() {
 
   // Si estamos editando, cargamos los datos de la vacante en el formulario
   useEffect(() => {
-    setErrorCarga(false);
-    setMensajeError("");
-    if (!modoEdicion) {
-      setDatos(datosIniciales);
-      setCargando(false);
-      return;
-    }
-    setCargando(true);
+    if (!modoEdicion) return;
+    let ignorar = false;
 
     async function cargarVacante() {
+      setErrorCarga(false);
+      setMensajeError("");
+      setCargando(true);
       const { data, error } = await supabase
         .from("vacantes")
         .select("*")
@@ -54,24 +52,21 @@ function PublicarVacante() {
         .eq("empresa_id", perfil.id)
         .single();
 
+      if (ignorar) return;
       if (error) {
         setErrorCarga(true);
       } else {
-        // Si tiene teléfono de contacto, el medio de postulación es teléfono
-        let medio = "plataforma";
-        if (data.telefono_contacto) {
-          medio = "telefono";
-        }
+        const medio = data.medio_postulacion ?? (data.telefono_contacto ? "ambos" : "plataforma");
 
         setDatos({
           nombre: data.titulo,
-          sueldo: String(data.sueldo),
-          ubicacion: data.ubicacion,
-          categoria: data.categoria,
-          horario: data.horario,
-          descripcion: data.descripcion,
-          requisitos: data.requisitos,
-          prestaciones: data.prestaciones,
+          sueldo: String(data.sueldo ?? ""),
+          ubicacion: data.ubicacion ?? "",
+          categoria: data.categoria ?? "",
+          horario: data.horario ?? "",
+          descripcion: data.descripcion ?? "",
+          requisitos: data.requisitos ?? "",
+          prestaciones: data.prestaciones ?? "",
           medio: medio,
           telefono: data.telefono_contacto || "",
           estado: data.estado,
@@ -82,6 +77,9 @@ function PublicarVacante() {
     }
 
     cargarVacante();
+    return () => {
+      ignorar = true;
+    };
   }, [id, modoEdicion, perfil.id]);
 
   // Guarda lo que la persona escribe o elige en el campo que cambió
@@ -103,7 +101,7 @@ function PublicarVacante() {
     }
 
     // El teléfono solo es obligatorio si eligen postulaciones por teléfono
-    if (datos.medio === "telefono" && datos.telefono.trim() === "") {
+    if (aceptaTelefono && datos.telefono.trim() === "") {
       return true;
     }
 
@@ -123,18 +121,12 @@ function PublicarVacante() {
       setMensajeError("Revisa el sueldo y selecciona todas las opciones obligatorias.");
       return;
     }
-    if (datos.medio === "telefono" && (!/^\+?[0-9 ()-]+$/.test(datos.telefono.trim()) || !/^\d{10,15}$/.test(datos.telefono.replace(/\D/g, "")))) {
+    if (aceptaTelefono && (!/^\+?[0-9 ()-]+$/.test(datos.telefono.trim()) || !/^\d{10,15}$/.test(datos.telefono.replace(/\D/g, "")))) {
       setMensajeError("Escribe un teléfono válido de 10 a 15 dígitos.");
       return;
     }
 
     setEnviando(true);
-
-    // Si no eligen teléfono, telefono_contacto se guarda vacío (null)
-    let telefonoContacto = null;
-    if (datos.medio === "telefono") {
-      telefonoContacto = datos.telefono.trim();
-    }
 
     const vacante = {
       titulo: datos.nombre.trim(),
@@ -145,7 +137,8 @@ function PublicarVacante() {
       descripcion: datos.descripcion.trim(),
       requisitos: datos.requisitos.trim(),
       prestaciones: datos.prestaciones.trim(),
-      telefono_contacto: telefonoContacto,
+      medio_postulacion: datos.medio,
+      telefono_contacto: aceptaTelefono ? datos.telefono.trim() : null,
       estado: datos.estado,
     };
 
@@ -251,9 +244,12 @@ function PublicarVacante() {
               <input type="radio" name="medio" value="telefono" id="medioTelefono"
                 checked={datos.medio === "telefono"} onChange={manejarCambio} /> Teléfono
             </label>
+            <label className="opcion">
+              <input type="radio" name="medio" value="ambos" id="medioAmbos"
+                checked={datos.medio === "ambos"} onChange={manejarCambio} /> Ambos
+            </label>
           </fieldset>
-          {/* Este campo aparece solo si eligen "Teléfono" */}
-          {datos.medio === "telefono" && (
+          {aceptaTelefono && (
             <div className="campo">
               <label htmlFor="telefono">Teléfono</label>
               <input type="tel" id="telefono" name="telefono" placeholder="Ej. 81 1234 5678"
@@ -296,6 +292,9 @@ function PublicarVacante() {
 
   return (
     <main id="principal" className="principal">
+      <div className="atras-detalle">
+        <Link to="/empresa-vacantes" className="btn btn-secundario">Atrás</Link>
+      </div>
       <div className="contenedor">
         <div className="encabezado-pagina">
           <h1 className="titulo-pagina">Información vacante</h1>

@@ -66,7 +66,9 @@ function InfoVacante({ vacante }) {
 
             {telefono && (
                 <aside className="aviso-telefono" aria-label="Postulación por teléfono">
-                    <p>Esta Empresa también recibe postulaciones por teléfono</p>
+                    <p>{vacante.medio_postulacion === 'telefono'
+                        ? 'Esta empresa recibe postulaciones por teléfono.'
+                        : 'Esta empresa también recibe postulaciones por teléfono.'}</p>
                     <p>
                         <b>{telefono}</b>
                     </p>
@@ -81,9 +83,9 @@ function InfoVacante({ vacante }) {
                 </aside>
             )}
 
-            <button type="button" className="btn btn-primario postular-detalle">
+            {vacante.medio_postulacion !== 'telefono' && <button type="button" className="btn btn-primario postular-detalle">
                 Postularme
-            </button>
+            </button>}
         </article>
     )
 }

@@ -1,8 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
-
-import Header from './components/Header'
-import Footer from './components/Footer'
-
+import { Routes, Route, Outlet } from 'react-router-dom'
+import RutaProtegida from './components/RutaProtegida'
 
 import MisSolicitudes from './pages/MisSolicitudes'
 import LayoutAuth from './components/LayoutAuth'
@@ -36,6 +33,14 @@ function App() {
         <Route path="/" element={<ListadoVacantes />} />
         <Route path="/vacantes/:id" element={<DetalleVacante />} />
         <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
+        <Route element={<RutaProtegida rol="empresa"><Outlet /></RutaProtegida>}>
+          <Route path="/empresa/vacantes" element={<EmpresaVacantes />} />
+          <Route path="/empresa-vacantes" element={<EmpresaVacantes />} />
+          <Route path="/solicitudes-recibidas" element={<SolicitudesRecibidas />} />
+          <Route path="/solicitudes-vacantes/:id" element={<SolicitudesVacantes />} />
+          <Route path="/publicar-vacante" element={<PublicarVacante key="publicar" />} />
+          <Route path="/publicar-vacante/:id" element={<PublicarVacante key="editar" />} />
+        </Route>
       </Route>
     </Routes>
 

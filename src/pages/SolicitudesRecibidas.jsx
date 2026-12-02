@@ -20,7 +20,7 @@ function SolicitudesRecibidas() {
       // Supabase solo regresa las solicitudes de las vacantes de esta empresa
       const { data, error } = await supabase
         .from("solicitudes")
-        .select("id, estatus, creada_en, vacante:vacantes!inner(titulo, empresa_id), candidato:perfiles!solicitudes_candidato_id_fkey(nombre, edad, colonia, experiencia)")
+        .select("id, estatus, creada_en, decidida_en, vacante:vacantes!inner(titulo, empresa_id), candidato:perfiles!solicitudes_candidato_id_fkey(nombre, edad, colonia, experiencia)")
         .eq("vacante.empresa_id", perfil.id)
         .neq("estatus", "Cancelada")
         .order("creada_en", { ascending: false });
@@ -37,8 +37,8 @@ function SolicitudesRecibidas() {
     cargarSolicitudes();
   }, [perfil.id]);
 
-  function actualizarSolicitud(id, estatus) {
-    setSolicitudes(anterior => anterior.map(s => s.id === id ? { ...s, estatus } : s));
+  function actualizarSolicitud({ id, estatus, decidida_en }) {
+    setSolicitudes(anterior => anterior.map(s => s.id === id ? { ...s, estatus, decidida_en } : s));
   }
 
   let contenido;
@@ -66,7 +66,7 @@ function SolicitudesRecibidas() {
   return (
     <main id="principal" className="principal">
       <div className="contenedor">
-        <div className="encabezado-pagina encabezado-pagina-accion">
+        <div className="encabezado-pagina encabezado-solicitudes">
           <h1 className="titulo-pagina">Solicitudes de todas las vacantes</h1>
           <DesplegableVacantes vacanteActual="todas" />
         </div>

@@ -31,7 +31,9 @@ function TarjetaVacante({ vacante }) {
 
             {vacante.telefono_contacto && (
                 <aside className="aviso-telefono" aria-label="Medios de postulación">
-                    <p>La empresa acepta postulaciones por la plataforma o por teléfono.</p>
+                    <p>{vacante.medio_postulacion === 'telefono'
+                        ? 'La empresa acepta postulaciones por teléfono.'
+                        : 'La empresa acepta postulaciones por la plataforma o por teléfono.'}</p>
                     <b>{vacante.telefono_contacto}</b>
                 </aside>
             )}
@@ -45,13 +47,13 @@ function TarjetaVacante({ vacante }) {
                     Ver más
                 </Link>
 
-                <button
+                {vacante.medio_postulacion !== 'telefono' && <button
                 type="button"
                 className="btn btn-primario"
                 aria-label={`Postularme a ${vacante.titulo}`}
                 >
                     Postularme
-                </button>
+                </button>}
             </div>
         </article>
     )

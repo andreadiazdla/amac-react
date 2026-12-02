@@ -30,7 +30,7 @@ function Footer() {
             </li>
 
             <li>
-              <NavLink to="/mi-perfil" className="pie-enlace">
+              <NavLink to="/login" className="pie-enlace">
                 Mi perfil
               </NavLink>
             </li>
@@ -53,7 +53,7 @@ function Footer() {
             <li>
               <NavLink
                 className="pie-enlace"
-                to="/empresas/iniciar-sesion"
+                to="/empresa-vacantes"
               >
                 Para empresas
               </NavLink>

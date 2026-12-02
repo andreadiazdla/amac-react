@@ -26,8 +26,8 @@ function EmpresaVacantes() {
     cargarVacantes();
   }, [perfil.id]);
 
-  function actualizarVacante(id, estado) {
-    setVacantes(anterior => anterior.map(v => v.id === id ? { ...v, estado } : v));
+  function actualizarVacante(id, estado, actualizada_en) {
+    setVacantes(anterior => anterior.map(v => v.id === id ? { ...v, estado, actualizada_en } : v));
   }
 
   return (
