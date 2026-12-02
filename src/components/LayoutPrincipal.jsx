@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 
 export default function LayoutPrincipal() {
+
     return (
         <div className="layout-principal">
             <Header />
@@ -15,4 +16,5 @@ export default function LayoutPrincipal() {
             <Footer />
         </div>
     )
+
 }

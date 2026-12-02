@@ -5,20 +5,48 @@ function TarjetaSolicitud({ solicitud, onCancelar }) {
 
   const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false)
 
+  const [cancelando, setCancelando] = useState(false)
+
+  async function confirmarCancelacion() {
+    setCancelando(true)
+    const resultado = await onCancelar(solicitud.id)
+    if (!resultado) {
+        setCancelando(false)
+    }
+  }
+
+  const estado = solicitud.estatus.toLowerCase()
+
+  let claseEstado = estado
+
+  if (estado === 'en revisión') {
+    claseEstado = 'revision'
+  }
+
+  const puedeCancelar = estado === 'enviada' || estado === 'en revisión'
+
   return (
     <article className="tarjeta">
+
       <div className="tarjeta-contenido">
-        <h2 className="tarjeta-titulo">{solicitud.vacante?.titulo}</h2>
+        <h2 className="tarjeta-titulo">
+          {solicitud.vacante?.titulo}
+        </h2>
+
         <p>{solicitud.vacante?.empresa?.nombre}</p>
-        <p><strong>Fecha de aplicación: </strong>{new Date(solicitud.creada_en).toLocaleDateString('es-MX')}</p>
+
+        <p>
+          <strong>Fecha de aplicación: </strong>
+          {new Date(solicitud.creada_en).toLocaleDateString('es-MX')}
+        </p>
       </div>
 
       <div className="tarjeta-acciones">
-        <span className={`estado estado-${solicitud.estatus}`}>
+        <span className={`estado estado-${claseEstado}`}>
           {solicitud.estatus}
         </span>
 
-        {solicitud.estatus === 'pendiente' && !mostrarConfirmacion && (
+        {puedeCancelar && !mostrarConfirmacion && (
           <button
             type="button"
             className="btn btn-terciario"
@@ -47,6 +75,7 @@ function TarjetaSolicitud({ solicitud, onCancelar }) {
               type="button"
               className="btn btn-terciario"
               onClick={() => setMostrarConfirmacion(false)}
+              disabled={cancelando}
             >
               Conservar solicitud
             </button>
@@ -54,9 +83,10 @@ function TarjetaSolicitud({ solicitud, onCancelar }) {
             <button
               type="button"
               className="btn btn-primario"
-              onClick={() => onCancelar(solicitud.id)}
+              onClick={confirmarCancelacion}
+              disabled={cancelando}
             >
-              Cancelar solicitud
+              {cancelando ? 'Cancelando...' : 'Cancelar solicitud'}
             </button>
           </div>
 

@@ -32,6 +32,7 @@ function MisSolicitudes() {
                         )
                     `)
                     .eq('candidato_id', sesion.user.id)
+                    .neq('estatus','Cancelada')
 
                 if (error) throw error
 
@@ -55,14 +56,36 @@ function MisSolicitudes() {
         }
 
     }, [sesion])
-
   
-    function cancelarSolicitud(id) {
-        setSolicitudes(
-            solicitudes.filter((solicitud) => solicitud.id !== id)
-        )
-        setSolicitudCancelada(true)
-    }   
+    async function cancelarSolicitud(id) {
+        try {
+            const { data, error } = await supabase
+                .from('solicitudes')
+                .update({ estatus: 'Cancelada' })
+                .eq('id', id)
+                .eq('candidato_id', sesion.user.id)
+                .in('estatus', ['Enviada', 'En revisión'])
+                .select('id')
+    
+            if (error) throw error
+    
+            if (data.length === 0) {
+                throw new Error('No se pudo cancelar la solicitud')
+            }
+    
+            setSolicitudes(
+                solicitudes.filter((solicitud) => solicitud.id !== id)
+            )
+    
+            setSolicitudCancelada(true)
+            return true
+    
+        } catch (error) {
+            console.error(error)
+            setHayError(true)
+            return false
+        }
+    }
 
     return (
         <section className="contenedor">

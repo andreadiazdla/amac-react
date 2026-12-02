@@ -30,8 +30,8 @@ function Footer() {
             </li>
 
             <li>
-              <NavLink to="/mi-perfil" className="pie-enlace">
-                Mi perfil
+              <NavLink to="/login" className="pie-enlace">
+                Iniciar Sesión
               </NavLink>
             </li>
           </ul>
@@ -48,15 +48,6 @@ function Footer() {
               >
                 Sobre AMAC
               </a>
-            </li>
-
-            <li>
-              <NavLink
-                className="pie-enlace"
-                to="/empresas/iniciar-sesion"
-              >
-                Para empresas
-              </NavLink>
             </li>
           </ul>
 

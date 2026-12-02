@@ -12,6 +12,8 @@ function Header() {
   const navigate = useNavigate()
   const { sesion, perfil } = useAuth()
 
+  const esEmpresa = perfil?.rol === 'empresa'
+
   async function cerrarSesion() {
   cerrarMenu()
   await supabase.auth.signOut()
@@ -68,12 +70,12 @@ function Header() {
           className={`menu ${menuAbierto ? 'menu-abierto' : ''}`}
           aria-label="Navegación principal"
         >
-          <NavLink to="/" end onClick={cerrarMenu}>
+          <NavLink to={esEmpresa ? '/empresa-vacantes' : '/'} end onClick={cerrarMenu}>
             <Briefcase className="icono" aria-hidden="true" />
-            <span>Empleos</span>
+            <span>{esEmpresa ? 'Mis vacantes' : 'Empleos'}</span>
           </NavLink>
 
-          <NavLink to="/mis-solicitudes" onClick={cerrarMenu}>
+          <NavLink to={esEmpresa ? '/solicitudes-recibidas' : '/mis-solicitudes'} onClick={cerrarMenu}>
             <ClipboardList className="icono" aria-hidden="true" />
             <span>Solicitudes</span>
           </NavLink>

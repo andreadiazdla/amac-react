@@ -64,7 +64,7 @@ export default function RegistroEmpresa() {
 
     setEnviando(true)
     // Los datos extra viajan en options.data y el trigger crear_perfil() los guarda en "perfiles"
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: datos.correo.trim(),
       password: datos.contrasena,
       options: {
@@ -86,7 +86,10 @@ export default function RegistroEmpresa() {
       }
       return
     }
-    navigate('/registro-confirmado', { replace: true })
+    navigate('/registro-confirmado', {
+      replace: true,
+      state: { confirmarCorreo: !data.session },
+    })
   }
 
   const hayErrores = Object.keys(errores).length > 0
@@ -142,7 +145,7 @@ export default function RegistroEmpresa() {
           {(hayErrores || errorServidor) && (
             <div className="aviso" role="alert">
               <p className="aviso-titulo">¡Alto ahí!</p>
-              <p>{errorServidor || 'No puedes continuar hasta que hayas llenado los campos obligatorios.'}</p>
+              <p>{errorServidor || Object.values(errores)[0]}</p>
             </div>
           )}
 

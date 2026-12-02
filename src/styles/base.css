@@ -86,3 +86,14 @@ b {
     border-radius: var(--radio);
     font-weight: 700;
 }
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.principal {
+    flex: 1;
+    width: 100%;
+}

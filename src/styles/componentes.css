@@ -248,7 +248,8 @@
     background-color: var(--color-coral);
 }
 
-.estado-revision {
+.estado-revision,
+.estado-enviada {
     background-color: var(--color-amarillo-claro);
 }
 
@@ -324,7 +325,6 @@
         width: fit-content;
     }
 }
-
 /* ==========================================================================
    6. TARJETAS
    ========================================================================== */
@@ -388,8 +388,16 @@
     width: 100%;
 }
 
-.vacante-ampliada:has(#medioTelefono:checked) .campo-telefono {
-    display: flex;
+.tarjeta-solicitud-recibida .tarjeta-acciones {
+    justify-content: flex-start;
+}
+
+.solicitud-experiencia {
+    white-space: pre-line;
+}
+
+.solicitud-decision .btn {
+    flex: 1 1 8rem;
 }
 
 @media (min-width: 48rem) {
@@ -473,6 +481,7 @@
 .acciones-vacante .btn {
     width: 100%;
 }
+
 
 @media (min-width: 64rem) {
     .vacante {
@@ -738,18 +747,15 @@
     font-weight: 700;
 }
 
-.campo input,
+
 .campo textarea {
     width: 100%;
     min-height: 3.5rem;
     padding: var(--espacio-s) var(--espacio-m);
     border: 1.5px solid var(--color-azul-marino);
     border-radius: var(--radio);
-}
-
-/* El teléfono solo aparece si eligen "Teléfono" */
-.campo-telefono {
-    display: none;
+    background-color: var(--color-blanco);
+    color: var(--color-azul-marino);
 }
 
 .formulario,
@@ -805,7 +811,7 @@
 
 @media (min-width: 48rem) {
     .campos {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .campo-completo {
@@ -1210,6 +1216,7 @@
     gap: var(--espacio-s);
     margin-top: var(--espacio-l);
 }
+
 
 
 /* ==========================================================================

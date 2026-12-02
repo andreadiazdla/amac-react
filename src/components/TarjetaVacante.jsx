@@ -30,6 +30,16 @@ function TarjetaVacante({ vacante, estado, yaAplico, onPostular }) {
                 </div>
             </div>
 
+            {vacante.telefono_contacto && (
+                <aside className="aviso-telefono" aria-label="Medios de postulación">
+                    <p>{vacante.medio_postulacion === 'telefono'
+                        ? 'La empresa acepta postulaciones por teléfono.'
+                        : 'La empresa acepta postulaciones por la plataforma o por teléfono.'}</p>
+                    <b>{vacante.telefono_contacto}</b>
+                </aside>
+            )}
+
+
             <div className="acciones-vacante">
                 <Link
                     to={`/vacantes/${vacante.id}`}
@@ -39,12 +49,14 @@ function TarjetaVacante({ vacante, estado, yaAplico, onPostular }) {
                     Ver más
                 </Link>
 
-                <BotonPostular
-                    estado={estado}
-                    yaAplico={yaAplico}
-                    titulo={vacante.titulo}
-                    onPostular={onPostular}
-                />
+{vacante.medio_postulacion !== 'telefono' && (
+    <BotonPostular
+        estado={estado}
+        yaAplico={yaAplico}
+        titulo={vacante.titulo}
+        onPostular={onPostular}
+    />
+)}
             </div>
         </article>
     )

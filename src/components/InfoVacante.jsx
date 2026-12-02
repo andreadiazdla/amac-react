@@ -68,7 +68,9 @@ function InfoVacante({ vacante, estado, yaAplico, onPostular }) {
 
             {telefono && (
                 <aside className="aviso-telefono" aria-label="Postulación por teléfono">
-                    <p>Esta empresa también recibe postulaciones por teléfono:</p>
+                    <p>{vacante.medio_postulacion === 'telefono'
+                        ? 'Esta empresa recibe postulaciones por teléfono.'
+                        : 'Esta empresa también recibe postulaciones por teléfono.'}</p>
                     <p>
                         <b>{telefono}</b>
                     </p>
