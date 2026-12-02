@@ -133,6 +133,9 @@ function ListadoVacantes() {
     return (
         <div>
             <h1 className="titulo-pagina titulo-vacantes">Vacantes disponibles</h1>
+            <p className="descripcion-vacantes">
+                Empresas que valoran tu experiencia. Busca por puesto o ubicación, o usa los filtros.
+            </p>
             <BarraBusqueda
                 horarios={horarios}
                 categorias={categorias}

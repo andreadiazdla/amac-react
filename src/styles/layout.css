@@ -351,6 +351,13 @@ color: var(--color-blanco);
     max-width: 70rem;
     margin: var(--espacio-m) auto 0;
     padding: 0;
+    
+}
+
+.descripcion-vacantes {
+    width: calc(100% - 1.5rem);
+    max-width: 70rem;
+    margin: var(--espacio-s) auto 0;
 }
 
 .herramientas {
@@ -426,6 +433,7 @@ color: var(--color-blanco);
     }
 
     .titulo-vacantes,
+    .descripcion-vacantes,
     .herramientas,
     .aviso-cuenta,
     .vacantes {
@@ -450,6 +458,7 @@ color: var(--color-blanco);
     }
 
     .titulo-vacantes,
+    .descripcion-vacantes,
     .herramientas,
     .aviso-cuenta,
     .vacantes {
